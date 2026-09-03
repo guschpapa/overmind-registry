@@ -1,0 +1,9 @@
+schema_version: 2.0.0
+registry: OVERMIND_REGISTRY_TEST_MATRIX
+tests:
+- {id: R1-001, expect: 42_gems_plus_60_processors}
+- {id: R1-002, expect: target_ids_match_patterns}
+- {id: R1-003, expect: restricted_carries_safeguards}
+- {id: R1-004, expect: legacy_only_rejected_without_compatibility_mode}
+- {id: R1-005, expect: processor_cannot_override_M_SEC_004}
+- {id: R1-006, expect: unknown_legacy_id_fails_closed}

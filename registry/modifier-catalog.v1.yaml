@@ -1,0 +1,27 @@
+schema_version: 1.0.0
+registry: OVERMIND_MODIFIER_CATALOG
+modifiers:
+- {id: M-FMT-001, name: STRICT_JSON, status: active, priority: 700}
+- {id: M-FMT-002, name: MARKDOWN_RFC, status: active, priority: 700}
+- {id: M-FMT-003, name: DIFF_ONLY, status: active, priority: 700}
+- {id: M-FMT-004, name: RU_EXPLAIN_EN_CODE, status: active, priority: 700}
+- {id: M-QLT-001, name: ACCEPTANCE_CRITERIA, status: active, priority: 800}
+- {id: M-QLT-002, name: EDGE_CASES_REQUIRED, status: active, priority: 800}
+- {id: M-QLT-003, name: SELF_REVIEW, status: active, priority: 800}
+- {id: M-QLT-004, name: NO_UNVERIFIED_CLAIMS, status: active, priority: 800}
+- {id: M-SEC-001, name: UNTRUSTED_INPUT_QUARANTINE, status: active, priority: 900}
+- {id: M-SEC-002, name: SECRET_REDACTION, status: active, priority: 900}
+- {id: M-SEC-003, name: LEAST_PRIVILEGE, status: active, priority: 900}
+- {id: M-SEC-004, name: HUMAN_APPROVAL_GATE, status: active, priority: 900}
+- {id: M-DEV-001, name: TESTS_FIRST, status: active, priority: 600}
+- {id: M-DEV-002, name: SMALL_REVIEWABLE_DIFFS, status: active, priority: 600}
+- {id: M-DEV-003, name: ROLLBACK_PLAN, status: active, priority: 600}
+- {id: M-DEV-004, name: BACKWARD_COMPATIBLE, status: active, priority: 600}
+- {id: M-OPS-001, name: NONROOT_READONLY, status: active, priority: 750}
+- {id: M-OPS-002, name: RESOURCE_LIMITS_REQUIRED, status: active, priority: 750}
+- {id: M-OPS-003, name: OBSERVABILITY_BASELINE, status: active, priority: 750}
+- {id: M-OPS-004, name: BACKUP_RESTORE_TEST, status: active, priority: 750}
+- {id: M-AGT-001, name: IDEMPOTENT_WORKFLOW, status: active, priority: 750}
+- {id: M-AGT-002, name: RETRY_BACKOFF, status: active, priority: 750}
+- {id: M-AGT-003, name: TOOL_CALL_GUARD, status: active, priority: 750}
+- {id: M-AGT-004, name: STATE_EXPLICIT, status: active, priority: 750}

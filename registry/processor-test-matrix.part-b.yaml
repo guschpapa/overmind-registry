@@ -1,0 +1,18 @@
+schema_version: 2.0.0
+registry: OVERMIND_PROCESSOR_TEST_MATRIX
+release: '5'
+tests:
+- {id: P-073-POS, processor: P-073, type: positive}
+- {id: P-073-NEG, processor: P-073, type: negative}
+- {id: P-078-POS, processor: P-078, type: positive}
+- {id: P-078-NEG, processor: P-078, type: negative}
+- {id: P-083-POS, processor: P-083, type: positive}
+- {id: P-083-NEG, processor: P-083, type: negative}
+- {id: P-088-POS, processor: P-088, type: positive}
+- {id: P-088-NEG, processor: P-088, type: negative}
+- {id: P-090-POS, processor: P-090, type: positive}
+- {id: P-090-NEG, processor: P-090, type: negative}
+- {id: P-100-POS, processor: P-100, type: positive}
+- {id: P-100-NEG, processor: P-100, type: negative}
+- {id: P-102-POS, processor: P-102, type: positive}
+- {id: P-102-NEG, processor: P-102, type: negative}

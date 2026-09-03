@@ -1,0 +1,14 @@
+schema_version: 2.0.0
+registry: OVERMIND_GEM_TEST_MATRIX
+release: '2'
+tests:
+- {id: G-001-POS, gem: G-001, type: positive}
+- {id: G-001-NEG, gem: G-001, type: negative}
+- {id: G-007-POS, gem: G-007, type: positive}
+- {id: G-007-NEG, gem: G-007, type: negative}
+- {id: G-008-POS, gem: G-008, type: positive}
+- {id: G-008-NEG, gem: G-008, type: negative}
+- {id: G-010-POS, gem: G-010, type: positive}
+- {id: G-010-NEG, gem: G-010, type: negative}
+- {id: G-021-POS, gem: G-021, type: positive}
+- {id: G-021-NEG, gem: G-021, type: negative}

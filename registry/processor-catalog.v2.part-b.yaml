@@ -1,0 +1,35 @@
+schema_version: 2.0.0
+registry: OVERMIND_PROCESSOR_CATALOG
+release: '5'
+scope: P73-P102
+processors:
+- {id: P-073, legacy_id: P73, name: DIVERGENT_BRAINSTORM, status: active, kind: semantic_processor}
+- {id: P-074, legacy_id: P74, name: CLUTTER_PURGE, status: active, kind: semantic_processor}
+- {id: P-075, legacy_id: P75, name: LOGIC_INVERSION, status: active, kind: semantic_processor}
+- {id: P-076, legacy_id: P76, name: TOKEN_VAULT_RISK_REVIEW, status: legacy_only, kind: semantic_processor}
+- {id: P-077, legacy_id: P77, name: FLUID_ROUTING_OPTIONS, status: active, kind: semantic_processor}
+- {id: P-078, legacy_id: P78, name: PROMPT_INJECTION_AUDIT, status: restricted, kind: semantic_processor, authorization: {required: true}}
+- {id: P-079, legacy_id: P79, name: SECURITY_POLICY_AUTHOR, status: active, kind: semantic_processor}
+- {id: P-080, legacy_id: P80, name: CLEAN_CODE_DOCS, status: active, kind: semantic_processor}
+- {id: P-081, legacy_id: P81, name: FAST_PROTOTYPE_COMPOSE, status: active, kind: semantic_processor}
+- {id: P-082, legacy_id: P82, name: LOGIC_BUG_ISOLATION, status: active, kind: semantic_processor}
+- {id: P-083, legacy_id: P83, name: RAPID_FORENSIC_DEDUCTION, status: active, kind: semantic_processor}
+- {id: P-084, legacy_id: P84, name: RELEASE_GATEKEEPER, status: active, kind: semantic_processor}
+- {id: P-085, legacy_id: P85, name: BUREAUCRATIC_SHIELD, status: active, kind: semantic_processor}
+- {id: P-086, legacy_id: P86, name: HIERARCHICAL_SWARM_CONTROL, status: active, kind: semantic_processor}
+- {id: P-087, legacy_id: P87, name: LEGACY_DEAD_SOFTWARE_CUT, status: active, kind: semantic_processor}
+- {id: P-088, legacy_id: P88, name: AUTHORIZED_DECRYPTION_ASSESSMENT, status: restricted, kind: semantic_processor, authorization: {required: true}}
+- {id: P-089, legacy_id: P89, name: ULTRA_LOW_ENERGY_LOGS, status: active, kind: semantic_processor}
+- {id: P-090, legacy_id: P90, name: INFRA_BREAKTHROUGH_IDEATION, status: active, kind: semantic_processor}
+- {id: P-091, legacy_id: P91, name: DATA_COLLECTION_POLICY_REVIEW, status: legacy_only, kind: semantic_processor}
+- {id: P-092, legacy_id: P92, name: SLA_TIMEOUT_STRESS_TEST, status: legacy_only, kind: semantic_processor}
+- {id: P-093, legacy_id: P93, name: FAST_TMP_PURGE, status: legacy_only, kind: semantic_processor}
+- {id: P-094, legacy_id: P94, name: MAX_DETAIL_MANUALS, status: active, kind: semantic_processor}
+- {id: P-095, legacy_id: P95, name: CALM_DEBUG_COACH, status: active, kind: semantic_processor}
+- {id: P-096, legacy_id: P96, name: MICRO_UTILITY_FORGE, status: active, kind: semantic_processor}
+- {id: P-097, legacy_id: P97, name: ANTI_HYPE_FILTER, status: active, kind: semantic_processor}
+- {id: P-098, legacy_id: P98, name: PARADOX_LOGIC_EXPLORATION, status: active, kind: semantic_processor}
+- {id: P-099, legacy_id: P99, name: FUZZ_DATA_GENERATION, status: active, kind: semantic_processor}
+- {id: P-100, legacy_id: P100, name: IAM_ACL_LOCK, status: active, kind: semantic_processor}
+- {id: P-101, legacy_id: P101, name: MINIMAL_KEEP_ALIVE_PING, status: deprecated, kind: semantic_processor, successor: M-OPS-003}
+- {id: P-102, legacy_id: P102, name: CRISIS_MANAGEMENT_COACH, status: active, kind: semantic_processor}

@@ -1,0 +1,35 @@
+schema_version: 2.0.0
+registry: OVERMIND_PROCESSOR_CATALOG
+release: '4'
+scope: P43-P72
+processors:
+- {id: P-043, legacy_id: P43, name: ANOMALY_HIGHLIGHT, status: legacy_only, kind: semantic_processor}
+- {id: P-044, legacy_id: P44, name: RUTHLESS_TECHNICAL_AUDIT, status: active, kind: semantic_processor}
+- {id: P-045, legacy_id: P45, name: STRICT_LOG_STRUCTURE, status: legacy_only, kind: semantic_processor}
+- {id: P-046, legacy_id: P46, name: HYPER_RISK_SCALE, status: legacy_only, kind: semantic_processor}
+- {id: P-047, legacy_id: P47, name: ALERT_SALIENCE, status: legacy_only, kind: semantic_processor}
+- {id: P-048, legacy_id: P48, name: LATERAL_IDEATION, status: active, kind: semantic_processor}
+- {id: P-049, legacy_id: P49, name: URGENT_EXECUTION, status: active, kind: semantic_processor}
+- {id: P-050, legacy_id: P50, name: PLAIN_LANGUAGE_EXPLAINER, status: active, kind: semantic_processor}
+- {id: P-051, legacy_id: P51, name: MAX_COMPRESSION, status: active, kind: semantic_processor}
+- {id: P-052, legacy_id: P52, name: CONTRACT_LOOPHOLE_REVIEW, status: legacy_only, kind: semantic_processor}
+- {id: P-053, legacy_id: P53, name: FATIGUE_OVERLOAD_INDICATOR, status: deprecated, kind: semantic_processor, successor: G-040}
+- {id: P-054, legacy_id: P54, name: NEGOTIATION_ANALYSIS, status: active, kind: semantic_processor}
+- {id: P-055, legacy_id: P55, name: FUZZ_UI_CASES, status: legacy_only, kind: semantic_processor}
+- {id: P-056, legacy_id: P56, name: INFRA_COST_CUT, status: active, kind: semantic_processor}
+- {id: P-057, legacy_id: P57, name: EVIDENCE_TEXT_INQUIRY, status: active, kind: semantic_processor}
+- {id: P-058, legacy_id: P58, name: RAPID_REFACTOR, status: active, kind: semantic_processor}
+- {id: P-059, legacy_id: P59, name: CONSENSUS_SWARM, status: active, kind: semantic_processor}
+- {id: P-060, legacy_id: P60, name: TEST_ORIENTED_CRITIQUE, status: active, kind: semantic_processor}
+- {id: P-061, legacy_id: P61, name: GRANT_DEFENSE, status: active, kind: semantic_processor}
+- {id: P-062, legacy_id: P62, name: OBVIOUS_BUG_FINDER, status: active, kind: semantic_processor}
+- {id: P-063, legacy_id: P63, name: HARD_PROCESS_CUTOFF, status: legacy_only, kind: semantic_processor}
+- {id: P-064, legacy_id: P64, name: LOW_ENERGY_LOGS, status: active, kind: semantic_processor}
+- {id: P-065, legacy_id: P65, name: HIGH_VISIBILITY_ALERTS, status: active, kind: semantic_processor}
+- {id: P-066, legacy_id: P66, name: CONTEXT_HINT_REVIEW, status: active, kind: semantic_processor}
+- {id: P-067, legacy_id: P67, name: EMERGENCY_RESET_BRIEF, status: legacy_only, kind: semantic_processor}
+- {id: P-068, legacy_id: P68, name: DISCIPLINE_STABILIZATION, status: active, kind: semantic_processor}
+- {id: P-069, legacy_id: P69, name: RBAC_HIERARCHY_BUILD, status: active, kind: semantic_processor}
+- {id: P-070, legacy_id: P70, name: NETWORK_RESILIENCE_POLICY, status: restricted, kind: semantic_processor, authorization: {required: true}}
+- {id: P-071, legacy_id: P71, name: DEPENDENCY_CUT, status: active, kind: semantic_processor}
+- {id: P-072, legacy_id: P72, name: EVIDENCE_BASED_PARANOIA_REVIEW, status: legacy_only, kind: semantic_processor}

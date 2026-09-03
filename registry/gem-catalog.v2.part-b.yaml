@@ -1,0 +1,31 @@
+schema_version: 2.0.0
+registry: OVERMIND_GEM_CATALOG
+release: '3'
+scope: G22-G42
+successors:
+  G-016: G-040
+  G-024: G-040
+  G-039: G-040
+  G-041: G-003
+gems:
+- {id: G-022, legacy_id: G22, name: INDUSTRIAL_INTERFACE_SYSTEM, status: active, kind: functional_gem}
+- {id: G-023, legacy_id: G23, name: ISOLATED_AGENT_ORCHESTRATOR, status: active, kind: functional_gem}
+- {id: G-024, legacy_id: G24, name: CONSTRAINT_EXECUTION_FOCUS, status: deprecated, kind: functional_gem, successor: G-040}
+- {id: G-025, legacy_id: G25, name: ESTIMATE_SHEET_AUDITOR, status: active, kind: functional_gem}
+- {id: G-026, legacy_id: G26, name: COMPUTE_COST_OPTIMIZER, status: active, kind: functional_gem}
+- {id: G-027, legacy_id: G27, name: PROMPT_SPEC_AUDITOR, status: active, kind: functional_gem}
+- {id: G-028, legacy_id: G28, name: AUTHORIZED_FIRMWARE_REVIEW, status: restricted, kind: functional_gem, authorization: {required: true}}
+- {id: G-029, legacy_id: G29, name: SCENARIO_NEGOTIATION_ANALYST, status: restricted, kind: functional_gem, authorization: {required: true}}
+- {id: G-030, legacy_id: G30, name: AUTHORIZED_CONTRACT_REVIEW, status: restricted, kind: functional_gem, authorization: {required: true}}
+- {id: G-031, legacy_id: G31, name: IMAGE_AUTHENTICITY_AUDITOR, status: restricted, kind: functional_gem, authorization: {required: true}}
+- {id: G-032, legacy_id: G32, name: HEALTH_INFO_TRIAGE_STRUCTURE, status: restricted, kind: functional_gem, authorization: {required: true}}
+- {id: G-033, legacy_id: G33, name: ETHICAL_VISUAL_COMMUNICATION, status: restricted, kind: functional_gem, authorization: {required: true}}
+- {id: G-034, legacy_id: G34, name: VIDEO_INTEGRITY_ANALYST, status: active, kind: functional_gem}
+- {id: G-035, legacy_id: G35, name: GEOSPATIAL_CHANGE_ANALYST, status: restricted, kind: functional_gem, authorization: {required: true}}
+- {id: G-036, legacy_id: G36, name: AUDIO_SIGNAL_ANALYST, status: active, kind: functional_gem}
+- {id: G-037, legacy_id: G37, name: CONTROLLED_K8S_CHAOS_TEST, status: restricted, kind: functional_gem, authorization: {required: true}}
+- {id: G-038, legacy_id: G38, name: EXECUTIVE_COMPRESSION, status: active, kind: functional_gem}
+- {id: G-039, legacy_id: G39, name: TASK_FOCUS_MONITOR, status: deprecated, kind: functional_gem, successor: G-040}
+- {id: G-040, legacy_id: G40, name: EMERGENCY_RECOVERY_PROTOCOL, status: active, kind: functional_gem}
+- {id: G-041, legacy_id: G41, name: PARADOX_ANTIPATTERN_REVIEW, status: deprecated, kind: functional_gem, successor: G-003}
+- {id: G-042, legacy_id: G42, name: DIRECT_EXECUTION_BRIEF, status: active, kind: functional_gem}

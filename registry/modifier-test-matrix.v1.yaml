@@ -1,0 +1,8 @@
+schema_version: 2.0.0
+registry: OVERMIND_MODIFIER_TEST_MATRIX
+tests:
+- {id: RES-001, expect: unknown_rejected}
+- {id: RES-002, expect: conflict_fails_closed}
+- {id: RES-003, expect: dependency_expands}
+- {id: RES-004, expect: dedup_by_id}
+- {id: RES-005, expect: sec_survives_persona}
