@@ -1,18 +1,10 @@
-roadmap_version: 1.5.0
+roadmap_version: 2.0.0
 releases:
-- release: '0'
-  status: completed
-- release: '1'
-  status: completed
-- release: '2'
-  status: completed
-- release: '3'
-  status: completed
-- release: '4'
-  status: completed
-- release: '5'
-  status: completed
-- release: '6'
-  status: completed
-- release: '7'
-  status: planned
+- {release: '0', status: completed}
+- {release: '1', status: completed}
+- {release: '2', status: completed}
+- {release: '3', status: completed}
+- {release: '4', status: completed}
+- {release: '5', status: completed}
+- {release: '6', status: completed}
+- {release: '7', status: completed}

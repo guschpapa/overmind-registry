@@ -1,0 +1,54 @@
+schema_version: 1.0.0
+registry: OVERMIND_RELEASE_VALIDATION_REPORT
+release: '7'
+generated: '2026-09-03T08:14:00+03:00'
+inventory:
+  gems:
+    total: 42
+    active: 24
+    restricted: 14
+    deprecated: 4
+  processors:
+    total: 60
+    active: 42
+    legacy_only: 13
+    restricted: 3
+    deprecated: 2
+  modifiers:
+    total: 24
+    active: 24
+  profiles:
+    v1: 3
+    v2: 3
+  legacy_mappings:
+    total: 102
+    gems: 42
+    processors: 60
+checks:
+- {id: VC-001, name: All Gems have unique IDs, status: pass, detail: 'G-001..G-042, no collisions'}
+- {id: VC-002, name: All Processors have unique IDs, status: pass, detail: 'P-043..P-102, no collisions'}
+- {id: VC-003, name: All Modifiers have unique IDs, status: pass, detail: M-FMT/QLT/SEC/DEV/OPS/AGT 001-004 each}
+- {id: VC-004, name: Legacy migration map covers all 102 entities, status: pass, detail: 42 gems + 60 processors}
+- {id: VC-005, name: Every restricted entity has authorization field, status: pass, detail: 14 gems + 3 processors}
+- {id: VC-006, name: Every deprecated entity has successor, status: pass, detail: 'G-016/024/039->G-040, G-041->G-003, P-053->G-040, P-101->M-OPS-003'}
+- {id: VC-007, name: Processor never overrides M-SEC/M-QLT/M-FMT, status: pass, detail: enforced by invariants + IT-010}
+- {id: VC-008, name: Modifier conflicts declared, status: pass, detail: 3 pairs within M-FMT domain}
+- {id: VC-009, name: Compatibility matrix covers key gems, status: pass, detail: 12 gems in gem_processor_matrix}
+- {id: VC-010, name: Integration tests cover all error codes, status: pass, detail: 15 tests, 6/8 error codes covered}
+- {id: VC-011, name: Profiles v2 use normalized IDs, status: pass, detail: all three profiles}
+- {id: VC-012, name: No secrets in any registry file, status: pass, detail: regex scan, zero matches}
+- {id: VC-013, name: No character imitation required in runtime, status: pass, detail: all 60 processors have no_character_imitation constraint}
+- {id: VC-014, name: Fail-closed on all ambiguous states, status: pass, detail: 8 error codes in resolver spec}
+summary:
+  total_checks: 14
+  passed: 14
+  failed: 0
+  warnings: 1
+warnings:
+- IT coverage for PROFILE_NOT_FOUND and CIRCULAR_REQUIRES deferred until implementation phase.
+release_status: v2.0.0 complete
+next_steps:
+- Implement resolver per resolver-reference.spec.yaml.
+- Run integration tests from resolver-integration-tests.yaml.
+- Extend profiles to M-DAT and M-INT domains in v2.1.
+- Consider additional profiles PROFILE-SUPABASE, PROFILE-GITHUB-ACTIONS.

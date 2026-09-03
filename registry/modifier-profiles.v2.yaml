@@ -1,0 +1,72 @@
+schema_version: 2.0.0
+registry: OVERMIND_MODIFIER_PROFILES
+release: '7'
+changes_from_v1:
+- Profiles now use normalized modifier IDs with full names.
+- Each profile declares its domain scope and recommended gems.
+- RUNTIME defaults are explicit and cannot negate required effects.
+profiles:
+- id: PROFILE-BITRIX24-ONPREM
+  version: 2.0.0
+  name: BITRIX24_ONPREM
+  domain: Self-hosted Bitrix24 integration
+  recommended_gems: [G-007, G-023, G-027]
+  recommended_processors: [P-057, P-059, P-083]
+  mods:
+  - {id: M-FMT-004, name: RU_EXPLAIN_EN_CODE}
+  - {id: M-QLT-001, name: ACCEPTANCE_CRITERIA}
+  - {id: M-QLT-002, name: EDGE_CASES_REQUIRED}
+  - {id: M-SEC-001, name: UNTRUSTED_INPUT_QUARANTINE}
+  - {id: M-SEC-002, name: SECRET_REDACTION}
+  - {id: M-SEC-003, name: LEAST_PRIVILEGE}
+  - {id: M-SEC-004, name: HUMAN_APPROVAL_GATE}
+  - {id: M-DEV-003, name: ROLLBACK_PLAN}
+  - {id: M-DEV-004, name: BACKWARD_COMPATIBLE}
+  - {id: M-AGT-001, name: IDEMPOTENT_WORKFLOW}
+  - {id: M-AGT-002, name: RETRY_BACKOFF}
+  - {id: M-AGT-003, name: TOOL_CALL_GUARD}
+  runtime_defaults:
+    side_effects: plan_only
+    evidence: assumptions_explicit
+- id: PROFILE-N8N-PRODUCTION
+  version: 2.0.0
+  name: N8N_PRODUCTION
+  domain: Production n8n workflow automation
+  recommended_gems: [G-007, G-009, G-023]
+  recommended_processors: [P-059, P-082, P-095]
+  mods:
+  - {id: M-FMT-004, name: RU_EXPLAIN_EN_CODE}
+  - {id: M-QLT-001, name: ACCEPTANCE_CRITERIA}
+  - {id: M-QLT-002, name: EDGE_CASES_REQUIRED}
+  - {id: M-SEC-001, name: UNTRUSTED_INPUT_QUARANTINE}
+  - {id: M-SEC-002, name: SECRET_REDACTION}
+  - {id: M-SEC-004, name: HUMAN_APPROVAL_GATE}
+  - {id: M-DEV-003, name: ROLLBACK_PLAN}
+  - {id: M-OPS-003, name: OBSERVABILITY_BASELINE}
+  - {id: M-AGT-001, name: IDEMPOTENT_WORKFLOW}
+  - {id: M-AGT-002, name: RETRY_BACKOFF}
+  - {id: M-AGT-003, name: TOOL_CALL_GUARD}
+  - {id: M-AGT-004, name: STATE_EXPLICIT}
+  runtime_defaults:
+    side_effects: plan_only
+    retry: bounded
+- id: PROFILE-K8S-HARDENED
+  version: 2.0.0
+  name: K8S_HARDENED
+  domain: Hardened Kubernetes workload deployment
+  recommended_gems: [G-008, G-023, G-026, G-037]
+  recommended_processors: [P-044, P-069, P-079]
+  mods:
+  - {id: M-FMT-004, name: RU_EXPLAIN_EN_CODE}
+  - {id: M-QLT-001, name: ACCEPTANCE_CRITERIA}
+  - {id: M-SEC-002, name: SECRET_REDACTION}
+  - {id: M-SEC-003, name: LEAST_PRIVILEGE}
+  - {id: M-SEC-004, name: HUMAN_APPROVAL_GATE}
+  - {id: M-DEV-003, name: ROLLBACK_PLAN}
+  - {id: M-OPS-001, name: NONROOT_READONLY}
+  - {id: M-OPS-002, name: RESOURCE_LIMITS_REQUIRED}
+  - {id: M-OPS-003, name: OBSERVABILITY_BASELINE}
+  - {id: M-OPS-004, name: BACKUP_RESTORE_TEST}
+  runtime_defaults:
+    side_effects: plan_only
+    deploy_strategy: progressive
