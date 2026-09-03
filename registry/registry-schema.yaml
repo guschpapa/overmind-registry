@@ -1,0 +1,24 @@
+schema_version: 2.0.0
+registry: OVERMIND_REGISTRY_SCHEMA
+invariants:
+- Platform policy overrides all
+- G=function, P=reasoning+presentation, M=policy
+- Restricted requires authorization
+- Fail closed on unknown/conflict/cycle
+priority_order:
+- platform_policy
+- M-SEC
+- M-QLT
+- M-FMT
+- GEM
+- M-ARC
+- M-DEV
+- M-OPS
+- M-DAT
+- M-AGT
+- M-INT
+- M-DOM
+- M-RSR
+- M-RUN
+- PROCESSOR
+- presentation_defaults
