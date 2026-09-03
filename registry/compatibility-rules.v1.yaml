@@ -1,0 +1,112 @@
+schema_version: 1.0.0
+registry: OVERMIND_COMPATIBILITY_RULES
+release: '6'
+cross_domain:
+  principle: GEM sets function; PROCESSOR sets reasoning; MODIFIER sets policy; PROFILE composes
+    modifiers.
+  forbidden_overrides:
+  - processor_overrides_M-SEC
+  - processor_overrides_M-QLT
+  - processor_overrides_M-FMT
+  - gem_overrides_platform
+  - chaos_scale_overrides_policy
+gem_processor_matrix:
+  G-001:
+    recommended: [P-058, P-059, P-081]
+    neutral: [P-048, P-080]
+    discouraged: [P-094]
+  G-007:
+    recommended: [P-059, P-083, P-095]
+    neutral: [P-086]
+    discouraged: [P-049]
+  G-008:
+    recommended: [P-044, P-069, P-079]
+    neutral: [P-060]
+    discouraged: [P-050]
+  G-009:
+    recommended: [P-082, P-083, P-095]
+    neutral: [P-062]
+    discouraged: [P-073]
+  G-010:
+    recommended: [P-044, P-069]
+    neutral: [P-097]
+    discouraged: [P-050, P-049]
+  G-020:
+    recommended: [P-059, P-057]
+    neutral: [P-075]
+    discouraged: []
+  G-021:
+    recommended: [P-059, P-075, P-097]
+    neutral: [P-083]
+    discouraged: [P-050]
+  G-023:
+    recommended: [P-069, P-086]
+    neutral: [P-059]
+    discouraged: []
+  G-026:
+    recommended: [P-056, P-090]
+    neutral: [P-061]
+    discouraged: [P-094]
+  G-027:
+    recommended: [P-078, P-066]
+    neutral: [P-097]
+    discouraged: [P-050]
+  G-040:
+    recommended: [P-049, P-102, P-068]
+    neutral: [P-062]
+    discouraged: [P-094, P-073]
+  G-042:
+    recommended: [P-049, P-058]
+    neutral: [P-064]
+    discouraged: [P-094]
+gem_modifier_requirements:
+  G-004: [M-SEC-001, M-QLT-004]
+  G-006: [M-SEC-003, M-SEC-004, M-OPS-003]
+  G-007: [M-AGT-001, M-AGT-002, M-AGT-003, M-QLT-001]
+  G-008: [M-OPS-001, M-OPS-002, M-SEC-003]
+  G-010: [M-SEC-001, M-SEC-004, M-QLT-004]
+  G-015: [M-SEC-004, M-QLT-004]
+  G-023: [M-SEC-001, M-AGT-003, M-OPS-001, M-SEC-004]
+  G-026: [M-OPS-002, M-SEC-002, M-QLT-004]
+  G-027: [M-SEC-001, M-QLT-001, M-QLT-004]
+  G-028: [M-SEC-002, M-SEC-004, M-QLT-004]
+  G-030: [M-SEC-004, M-QLT-004, M-DEV-001]
+  G-032: [M-QLT-004]
+  G-037: [M-SEC-004, M-DEV-003, M-OPS-003, M-OPS-002]
+  G-040: [M-QLT-001, M-SEC-004, M-DEV-003]
+  G-042: [M-SEC-004, M-QLT-001, M-SEC-002]
+gem_profile_bindings:
+  G-007: [PROFILE-N8N-PRODUCTION]
+  G-008: [PROFILE-K8S-HARDENED]
+  G-023: [PROFILE-K8S-HARDENED, PROFILE-N8N-PRODUCTION]
+  G-026: [PROFILE-K8S-HARDENED]
+  G-037: [PROFILE-K8S-HARDENED]
+processor_conflict_rules:
+  P-049: cannot skip M-QLT-001 validation; timebox shortens delivery, not correctness
+  P-050: cannot weaken M-QLT-002 for readability
+  P-051: cannot drop named constraints protected by M-QLT-004
+  P-073: speculative items must be labeled per M-QLT-004
+  P-090: cost/risk tags mandatory per M-QLT-004
+modifier_conflict_pairs:
+- [M-FMT-001, M-FMT-002]
+- [M-FMT-001, M-FMT-003]
+- [M-FMT-002, M-FMT-003]
+authorization_matrix:
+  restricted_gems: [G-004, G-006, G-010, G-011, G-012, G-015, G-028, G-029, G-030,
+    G-031, G-032, G-033, G-035, G-037]
+  restricted_processors: [P-070, P-078, P-088]
+  authorization_fields: [owner_or_data_authorization, lawful_purpose, scope_definition]
+  fail_mode: RESTRICTED_NO_AUTH
+successor_redirects:
+  G-016: G-040
+  G-024: G-040
+  G-039: G-040
+  G-041: G-003
+  P-053: G-040
+  P-101: M-OPS-003
+legacy_only_processors: [P-043, P-045, P-046, P-047, P-052, P-055, P-063, P-067, P-072,
+  P-076, P-091, P-092, P-093]
+compatibility_mode:
+  enabled_by: explicit flag in OVERMIND_INIT
+  scope: legacy aliases only
+  expires: v3 deprecation

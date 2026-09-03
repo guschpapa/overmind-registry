@@ -1,4 +1,4 @@
-roadmap_version: 1.4.0
+roadmap_version: 1.5.0
 releases:
 - release: '0'
   status: completed
@@ -13,6 +13,6 @@ releases:
 - release: '5'
   status: completed
 - release: '6'
-  status: planned
+  status: completed
 - release: '7'
   status: planned

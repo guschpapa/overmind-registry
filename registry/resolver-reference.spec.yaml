@@ -1,0 +1,98 @@
+schema_version: 1.0.0
+registry: OVERMIND_RESOLVER_REFERENCE_SPEC
+release: '6'
+signature: resolve(init: OvermindInit) -> ExecutionPlan | Rejection
+input_schema:
+  type: object
+  required: [UNPACK, TASK]
+  properties:
+    UNPACK:
+      type: string
+      description: Gem ID, optionally + Processor ID. Legacy aliases G07/P59 auto-normalized.
+    PROFILE:
+      type: string
+      description: One of BITRIX24_ONPREM, N8N_PRODUCTION, K8S_HARDENED.
+    MODS:
+      type: array
+      description: List of M-XXX-NNN modifier IDs.
+    RUNTIME:
+      type: object
+      description: Parameterization only; cannot negate effects.required or effects.prohibited.
+    TASK:
+      type: string
+    CHAOS_SCALE:
+      type: integer
+      minimum: 0
+      maximum: 3
+      default: 0
+    AUTHORIZATION:
+      type: object
+      description: owner, purpose, scope. Required for restricted entities.
+    COMPATIBILITY_MODE:
+      type: boolean
+      default: false
+output_schema:
+  ExecutionPlan:
+    effective_modifiers: array
+    effective_gem: string
+    effective_processor: string
+    applied_requirements: array
+    validations_to_run: array
+    authorization_verified: boolean
+    chaos_scale: integer
+  Rejection:
+    error_code: string
+    reason: string
+    step: integer
+algorithm:
+- step: 1
+  name: Parse
+  action: Extract UNPACK, PROFILE, MODS, RUNTIME, TASK, CHAOS_SCALE, AUTHORIZATION, COMPATIBILITY_MODE.
+- step: 2
+  name: Normalize
+  action: Legacy IDs to normalized IDs via legacy-migration-map. G07 to G-007, P59 to P-059.
+- step: 3
+  name: Expand Profile
+  action: PROFILE to list of M modifiers; deduplicate by id; merge with MODS.
+- step: 4
+  name: Expand Requires
+  action: Recursively expand requires for active modifiers and gems. Detect cycles.
+- step: 5
+  name: Validate Status
+  action: restricted without AUTHORIZATION gives RESTRICTED_NO_AUTH. legacy_only or deprecated
+    without COMPATIBILITY_MODE gives LEGACY_NOT_COMPATIBLE.
+- step: 6
+  name: Check Conflicts
+  action: Declared conflict pair in effective set gives DECLARED_CONFLICT. Unknown ID gives
+    UNKNOWN_ID. Cycle gives CIRCULAR_REQUIRES.
+- step: 7
+  name: Sort by Priority
+  action: Sort by priority descending, then by priority_order from registry-schema.
+- step: 8
+  name: Apply Policies
+  action: Platform, M-SEC, M-QLT, M-FMT, GEM, other M, PROCESSOR, presentation defaults.
+    Processor cannot override M-SEC/M-QLT/M-FMT.
+- step: 9
+  name: Execute
+  action: Run task with effective policy set. RUNTIME parameters apply but never negate required
+    or prohibited effects.
+- step: 10
+  name: Verify
+  action: Run all validation functions for active entities. All pass marks complete. Any fail
+    gives VALIDATION_FAILED.
+error_codes:
+  UNKNOWN_ID: ID not found in registry
+  CIRCULAR_REQUIRES: Cycle detected in requires graph
+  DECLARED_CONFLICT: Direct conflict between two modifiers
+  RESTRICTED_NO_AUTH: Restricted entity invoked without authorization
+  LEGACY_NOT_COMPATIBLE: legacy_only or deprecated without compatibility_mode
+  VALIDATION_FAILED: Post-execution validator did not pass
+  PROFILE_NOT_FOUND: Profile ID not in modifier-profiles
+  SCOPE_MISMATCH: Task falls in excluded_tasks of selected gem
+invariants:
+- Platform policy overrides every registry entity.
+- Processor never overrides M-SEC, M-QLT, or M-FMT.
+- CHAOS_SCALE affects exploration breadth only; never authorization, validation, or policy.
+- RUNTIME parameterizes; never negates required or prohibited effects.
+- Side effects require explicit approval per M-SEC-004.
+- Fail closed on any ambiguity.

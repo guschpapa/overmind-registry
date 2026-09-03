@@ -8,17 +8,11 @@
 | 3 | Gems G22-G42 | done |
 | 4 | Processors P43-P72 | done |
 | 5 | Processors P73-P102 | done |
-| 6 | Compatibility + resolver | planned |
+| 6 | Compatibility + resolver | done |
 | 7 | Profiles v2 + migration guide | planned |
 
-## Release 6
+## Release 7 — критерии
 
-- [ ] compatibility-rules.v1.yaml
-- [ ] resolver-reference.spec.yaml
-- [ ] integration tests
-
-## Release 7
-
-- [ ] modifier-profiles.v2.yaml
+- [ ] modifier-profiles.v2.yaml с нормализованными ID
 - [ ] migration-guide.md
-- [ ] release-validation-report.yaml
+- [ ] release-validation-report.yaml: 42 + 60 + 24 + 3, тесты зеленые

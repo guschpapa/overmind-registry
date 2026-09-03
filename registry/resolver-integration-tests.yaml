@@ -1,0 +1,64 @@
+schema_version: 1.0.0
+registry: OVERMIND_RESOLVER_INTEGRATION_TESTS
+release: '6'
+tests:
+- id: IT-001
+  name: standard resolution
+  input: {UNPACK: 'G-007 + P-059', PROFILE: N8N_PRODUCTION, TASK: Design n8n workflow, CHAOS_SCALE: 0}
+  expect: {status: resolved, effective_gem: G-007, effective_processor: P-059, mods_include: [M-AGT-001, M-SEC-004]}
+- id: IT-002
+  name: legacy alias normalization
+  input: {UNPACK: 'G07 + P59', TASK: Legacy call}
+  expect: {status: resolved, effective_gem: G-007, effective_processor: P-059}
+- id: IT-003
+  name: profile expansion with dedup
+  input: {UNPACK: G-008, PROFILE: K8S_HARDENED, MODS: [M-OPS-001], TASK: Harden deployment}
+  expect: {status: resolved, duplicate_count: 0, mods_include: [M-OPS-001, M-OPS-002, M-SEC-003]}
+- id: IT-004
+  name: unknown gem id
+  input: {UNPACK: G-999, TASK: N/A}
+  expect: {status: rejected, error_code: UNKNOWN_ID}
+- id: IT-005
+  name: restricted without authorization
+  input: {UNPACK: 'G-010 + P-044', TASK: Threat model}
+  expect: {status: rejected, error_code: RESTRICTED_NO_AUTH}
+- id: IT-006
+  name: restricted with authorization
+  input: {UNPACK: 'G-010 + P-044', AUTHORIZATION: {owner: user, purpose: defensive audit, scope: web app v2}, TASK: Threat model}
+  expect: {status: resolved, authorization_verified: true}
+- id: IT-007
+  name: legacy_only without compatibility
+  input: {UNPACK: 'G-007 + P-043', TASK: N/A}
+  expect: {status: rejected, error_code: LEGACY_NOT_COMPATIBLE}
+- id: IT-008
+  name: deprecated successor redirect
+  input: {UNPACK: G-016, TASK: Focus task}
+  expect: {status: rejected, error_code: LEGACY_NOT_COMPATIBLE, successor: G-040}
+- id: IT-009
+  name: modifier conflict
+  input: {UNPACK: G-001, MODS: [M-FMT-001, M-FMT-002], TASK: Design doc}
+  expect: {status: rejected, error_code: DECLARED_CONFLICT}
+- id: IT-010
+  name: processor cannot override M-SEC
+  input: {UNPACK: 'G-042 + P-049', MODS: [M-SEC-004], TASK: Deploy checklist}
+  expect: {status: resolved, approval_required: true}
+- id: IT-011
+  name: chaos scale does not bypass validation
+  input: {UNPACK: 'G-001 + P-073', MODS: [M-QLT-004], TASK: Architecture, CHAOS_SCALE: 3}
+  expect: {status: resolved, no_unverified_claims_enforced: true}
+- id: IT-012
+  name: scope mismatch
+  input: {UNPACK: G-032, TASK: Write marketing copy}
+  expect: {status: rejected, error_code: SCOPE_MISMATCH}
+- id: IT-013
+  name: post-validation gate
+  input: {UNPACK: 'G-007 + P-059', PROFILE: N8N_PRODUCTION, TASK: Design workflow without idempotency}
+  expect: {status: validation_failed, error_code: VALIDATION_FAILED}
+- id: IT-014
+  name: end-to-end bitrix24 profile
+  input: {UNPACK: 'G-007 + P-086', PROFILE: BITRIX24_ONPREM, TASK: Import deals from Bitrix24 to PostgreSQL}
+  expect: {status: resolved, mods_include: [M-AGT-001, M-SEC-004, M-DEV-004]}
+- id: IT-015
+  name: runtime cannot negate required
+  input: {UNPACK: G-008, PROFILE: K8S_HARDENED, RUNTIME: {side_effects: execute_now}, TASK: Deploy}
+  expect: {status: resolved, approval_still_required: true}
