@@ -1,14 +1,20 @@
 schema_version: 1.0.0
 registry: OVERMIND_RESOLVER_REFERENCE_SPEC
 release: '6'
-signature: resolve(init: OvermindInit) -> ExecutionPlan | Rejection
+signature: "resolve(init: OvermindInit) -> ExecutionPlan | Rejection"
 input_schema:
   type: object
   required: [UNPACK, TASK]
   properties:
     UNPACK:
       type: string
-      description: Gem ID, optionally + Processor ID. Legacy aliases G07/P59 auto-normalized.
+      description: Gem ID, optionally + Processor, Environment (E-*), and Formatter (F-*) IDs. Legacy aliases auto-normalized.
+    ENV:
+      type: string
+      description: Optional explicit Environment ID (E-001..E-012 or legacy alias E103..E110).
+    FORMAT:
+      type: string
+      description: Optional explicit Formatter ID (F-001..F-010 or legacy alias F111..F120).
     PROFILE:
       type: string
       description: One of BITRIX24_ONPREM, N8N_PRODUCTION, K8S_HARDENED.
@@ -36,6 +42,8 @@ output_schema:
     effective_modifiers: array
     effective_gem: string
     effective_processor: string
+    effective_environment: string
+    effective_formatter: string
     applied_requirements: array
     validations_to_run: array
     authorization_verified: boolean
@@ -89,6 +97,7 @@ error_codes:
   VALIDATION_FAILED: Post-execution validator did not pass
   PROFILE_NOT_FOUND: Profile ID not in modifier-profiles
   SCOPE_MISMATCH: Task falls in excluded_tasks of selected gem
+  STACK_LIMIT_EXCEEDED: Stack exceeds max entity count (2 G, 1 P, 1 E, 1 F)
 invariants:
 - Platform policy overrides every registry entity.
 - Processor never overrides M-SEC, M-QLT, or M-FMT.

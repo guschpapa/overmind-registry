@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Overmind Formatter Catalog v1",
+  "type": "object",
+  "required": ["schema_version", "registry", "formatters"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "registry": {"const": "OVERMIND_FORMATTER_CATALOG"},
+    "release": {"type": "string"},
+    "formatters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "legacy_id", "name", "status", "priority"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^F-\\d{3}$"},
+          "legacy_id": {"type": "string", "pattern": "^F\\d{2,3}$"},
+          "aliases": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^F\\d{2,3}$"}
+          },
+          "name": {"type": "string", "minLength": 1},
+          "status": {"enum": ["active", "restricted", "deprecated", "proposed"]},
+          "priority": {"type": "integer", "minimum": 0, "maximum": 1000},
+          "maps_to_modifier": {"type": "string", "pattern": "^M-[A-Z]{3}-\\d{3}$"},
+          "constraints": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

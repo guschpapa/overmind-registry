@@ -36,8 +36,9 @@ effects:
 | 900 | M-SEC |
 | 800 | M-QLT |
 | 750 | M-OPS / M-AGT |
-| 700 | M-FMT |
+| 700 | F-* / M-FMT |
 | 600 | M-DEV |
+| 550 | E-* (Environments) |
 | 400 | M-RUN |
 | 200-340 | PROCESSOR |
 

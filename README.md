@@ -28,8 +28,8 @@
 | 3 | Gems G22–G42 | done |
 | 4 | Processors P43–P72 | done |
 | 5 | Processors P73–P102 | done |
-| 6 | Compatibility + resolver | planned |
-| 7 | Profiles v2 + migration guide | planned |
+| 6 | Compatibility + resolver | done |
+| 7 | Profiles v2 + migration guide | done |
 
 ## Синтаксис
 

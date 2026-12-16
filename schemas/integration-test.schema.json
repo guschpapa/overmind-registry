@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Overmind Resolver Integration Tests",
+  "type": "object",
+  "required": ["schema_version", "registry", "release", "tests"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "registry": {"const": "OVERMIND_RESOLVER_INTEGRATION_TESTS"},
+    "release": {"type": "string"},
+    "tests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "input", "expect"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^IT-\\d{3,}$"},
+          "name": {"type": "string", "minLength": 1},
+          "synthetic_overlay": {
+            "type": "object",
+            "properties": {
+              "modifier_requires": {
+                "type": "object",
+                "additionalProperties": {"type": "array", "items": {"type": "string"}}
+              },
+              "gem_requires": {
+                "type": "object",
+                "additionalProperties": {"type": "array", "items": {"type": "string"}}
+              }
+            },
+            "additionalProperties": false
+          },
+          "input": {
+            "type": "object",
+            "required": ["UNPACK", "TASK"],
+            "properties": {
+              "UNPACK": {"type": "string"},
+              "ENV": {"type": "string"},
+              "FORMAT": {"type": "string"},
+              "PROFILE": {"type": "string"},
+              "MODS": {"type": "array", "items": {"type": "string"}},
+              "RUNTIME": {"type": "object"},
+              "TASK": {"type": "string"},
+              "CHAOS_SCALE": {"type": "integer", "minimum": 0, "maximum": 3},
+              "AUTHORIZATION": {"type": "object"},
+              "COMPATIBILITY_MODE": {"type": "boolean"}
+            }
+          },
+          "expect": {
+            "type": "object",
+            "required": ["status"],
+            "properties": {
+              "status": {"enum": ["resolved", "rejected", "validation_failed"]},
+              "error_code": {"type": "string"},
+              "effective_gem": {"type": "string"},
+              "effective_processor": {"type": "string"},
+              "effective_environment": {"type": "string"},
+              "effective_formatter": {"type": "string"},
+              "warnings_include": {"type": "array", "items": {"type": "string"}},
+              "mods_include": {"type": "array", "items": {"type": "string"}},
+              "mods_order": {"type": "array", "items": {"type": "string"}},
+              "duplicate_count": {"type": "integer", "minimum": 0},
+              "authorization_verified": {"type": "boolean"},
+              "successor": {"type": "string"},
+              "cycle": {"type": "array", "items": {"type": "string"}},
+              "approval_required": {"type": "boolean"},
+              "approval_still_required": {"type": "boolean"},
+              "no_unverified_claims_enforced": {"type": "boolean"}
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

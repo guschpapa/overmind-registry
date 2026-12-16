@@ -1,0 +1,131 @@
+schema_version: 1.0.0
+registry: OVERMIND_ENVIRONMENT_CATALOG
+release: '8'
+environments:
+- id: E-001
+  legacy_id: E01
+  name: LOCAL_DEV
+  status: active
+  priority: 550
+  domain: Local developer workstation and CLI sandbox
+  constraints:
+    runtime_mode: local_cli
+    side_effects: confirm_before_write
+    requires_explicit_cwd: true
+- id: E-002
+  legacy_id: E02
+  name: BITRIX24_ONPREM
+  status: active
+  priority: 550
+  domain: Self-hosted Bitrix24 portal and REST/DB integration
+  profile_hint: PROFILE-BITRIX24-ONPREM
+  constraints:
+    runtime_mode: onprem_php_mysql
+    side_effects: plan_only
+- id: E-003
+  legacy_id: E03
+  name: N8N_PRODUCTION
+  status: active
+  priority: 550
+  domain: Production n8n workflow execution environment
+  profile_hint: PROFILE-N8N-PRODUCTION
+  constraints:
+    runtime_mode: workflow_orchestrator
+    side_effects: plan_only
+- id: E-004
+  legacy_id: E04
+  name: K8S_HARDENED
+  status: active
+  priority: 550
+  domain: Hardened Kubernetes cluster with least-privilege runtime
+  profile_hint: PROFILE-K8S-HARDENED
+  constraints:
+    runtime_mode: kubernetes_cluster
+    nonroot_readonly: true
+- id: E-005
+  legacy_id: E103
+  aliases: [E05]
+  name: HOMELAB_TRIXIE
+  status: active
+  priority: 550
+  domain: Bare-metal Debian 13 (Trixie) Docker/Portainer homelab node
+  constraints:
+    runtime_mode: debian13_docker_host
+    prefer_cli_units: [systemd, docker_compose]
+    low_overhead: true
+- id: E-006
+  legacy_id: E104
+  aliases: [E06]
+  name: RU_NET_PERIMETER
+  status: active
+  priority: 550
+  domain: Network perimeter, DPI resilience, and proxy routing (Mihomo/Xray)
+  constraints:
+    runtime_mode: network_overlay
+    protocols: [VLESS_Reality, Mihomo, Xray]
+    require_fallback_route: true
+- id: E-007
+  legacy_id: E105
+  aliases: [E07]
+  name: DEV_LAND_BANK
+  status: active
+  priority: 550
+  domain: Urban land-bank and capital construction estimate audit
+  constraints:
+    runtime_mode: domain_audit
+    standards: [EGRN, PZZ, GPZU, NSPD, TEP, KS-2, KS-3, M-29]
+    outputs: [LEGAL_TECH_DATA, ESTIMATE_MATRIX, RISK_REGISTER]
+- id: E-008
+  legacy_id: E106
+  aliases: [E08]
+  name: AI_STACK_LOCAL
+  status: active
+  priority: 550
+  domain: Local and hybrid agentic runtime (FastMCP, Python async, Aiogram 3, Ollama)
+  constraints:
+    runtime_mode: async_python_mcp
+    stack: [FastMCP, Python, Aiogram3, Ollama]
+    token_economy: true
+- id: E-009
+  legacy_id: E107
+  aliases: [E09]
+  name: SINGLEFILE_FORGE
+  status: active
+  priority: 550
+  domain: Zero-build standalone single-file HTML/JS utility runtime
+  constraints:
+    runtime_mode: single_html_vanilla_js
+    ui_style: tui_gost_brutalist
+    offline_ready: true
+- id: E-010
+  legacy_id: E108
+  aliases: [E10]
+  name: DESPOTAT_DISPATCH
+  status: active
+  priority: 550
+  domain: High-density technical Telegram channel publishing runtime
+  constraints:
+    runtime_mode: telegram_editorial
+    high_information_density: true
+    outputs: [TG_POST_DRAFT, TELEMETRY_HEADER, HOOK_STRUCTURE]
+- id: E-011
+  legacy_id: E109
+  aliases: [E11]
+  name: SML67_UNIVERSE
+  status: active
+  priority: 550
+  domain: Cyber-noir fictional canon and worldbuilding consistency
+  constraints:
+    runtime_mode: lore_canon_lock
+    outputs: [DOSSIER_CHAPTER, VISUAL_DNA_PROMPT, LORE_CONSISTENCY]
+- id: E-012
+  legacy_id: E110
+  aliases: [E12]
+  name: HARDWARE_FIELD
+  status: active
+  priority: 550
+  domain: Edge devices and field mobility diagnostics
+  constraints:
+    runtime_mode: field_hardware_diag
+    platforms: [Android_ADB, Embedded_Firmware, Linux_Laptop]
+    outputs: [HARDWARE_DIAG, FIRMWARE_CHECK, FIELD_WORKAROUND]

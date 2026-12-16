@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Overmind Processor Catalog v2",
+  "type": "object",
+  "required": ["schema_version", "registry", "release", "scope", "processors"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "registry": {"const": "OVERMIND_PROCESSOR_CATALOG"},
+    "release": {"type": "string"},
+    "scope": {"type": "string"},
+    "processors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "legacy_id", "name", "status", "kind"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^P-\\d{3}$"},
+          "legacy_id": {"type": "string", "pattern": "^P\\d{2,3}$"},
+          "name": {"type": "string", "minLength": 1},
+          "status": {"enum": ["active", "restricted", "deprecated", "legacy_only", "proposed"]},
+          "kind": {"const": "semantic_processor"},
+          "authorization": {
+            "type": "object",
+            "required": ["required"],
+            "properties": {"required": {"type": "boolean"}}
+          },
+          "successor": {"type": "string", "pattern": "^(G-\\d{3}|P-\\d{3}|M-[A-Z]{3}-\\d{3})$"}
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

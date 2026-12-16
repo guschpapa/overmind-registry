@@ -110,3 +110,17 @@ compatibility_mode:
   enabled_by: explicit flag in OVERMIND_INIT
   scope: legacy aliases only
   expires: v3 deprecation
+stack_limits:
+  G: 2
+  P: 1
+  E: 1
+  F: 1
+collision_warnings:
+- when: {F: [F-001], requires_any_gp: true}
+  message: F-001 HODOR_PING suppresses G/P prose while preserving M-SEC and M-QLT
+- when: {F: [F-008], requires_any_gp: true}
+  message: F-008 MICRO_CLI suppresses verbose prose while preserving M-SEC and M-QLT
+- when: {F: [F-006], G: [G-002]}
+  message: F-006 EXHAUSTIVE_MANUAL overrides G-002 INFORMATION_DENSITY_FILTER compression
+- when: {G: [G-001, G-005, G-008, G-010], chaos_min: 2}
+  message: Strict style barrier active for high CHAOS_SCALE with code/security gems

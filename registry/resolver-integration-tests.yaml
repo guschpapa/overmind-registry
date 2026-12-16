@@ -62,3 +62,72 @@ tests:
   name: runtime cannot negate required
   input: {UNPACK: G-008, PROFILE: K8S_HARDENED, RUNTIME: {side_effects: execute_now}, TASK: Deploy}
   expect: {status: resolved, approval_still_required: true}
+- id: IT-016
+  name: unknown profile fails closed
+  input: {UNPACK: G-001, PROFILE: UNKNOWN_PROFILE_V99, TASK: Build service}
+  expect: {status: rejected, error_code: PROFILE_NOT_FOUND}
+- id: IT-017
+  name: circular requires direct self loop
+  synthetic_overlay:
+    modifier_requires:
+      M-DEV-001: [M-DEV-001]
+  input: {UNPACK: G-001, MODS: [M-DEV-001], TASK: Direct self-cycle test}
+  expect: {status: rejected, error_code: CIRCULAR_REQUIRES, cycle: [M-DEV-001, M-DEV-001]}
+- id: IT-018
+  name: circular requires indirect 3-node cycle
+  synthetic_overlay:
+    modifier_requires:
+      M-DEV-001: [M-DEV-002]
+      M-DEV-002: [M-DEV-003]
+      M-DEV-003: [M-DEV-001]
+  input: {UNPACK: G-001, MODS: [M-DEV-001], TASK: Indirect cycle test}
+  expect: {status: rejected, error_code: CIRCULAR_REQUIRES, cycle: [M-DEV-001, M-DEV-002, M-DEV-003, M-DEV-001]}
+- id: IT-019
+  name: deterministic priority order and remaining modifier coverage
+  input: {UNPACK: G-001, MODS: [M-DEV-002, M-FMT-003, M-QLT-003, M-SEC-001, M-DEV-001], TASK: Priority ordering test}
+  expect: {status: resolved, mods_order: [M-SEC-001, M-QLT-003, M-FMT-003, M-DEV-001, M-DEV-002], duplicate_count: 0}
+- id: IT-020
+  name: profile v2 prefixed id alias
+  input: {UNPACK: 'G-007 + P-059', PROFILE: PROFILE-BITRIX24-ONPREM, TASK: Bitrix24 sync}
+  expect: {status: resolved, mods_include: [M-FMT-004, M-DEV-004, M-AGT-001]}
+- id: IT-021
+  name: diamond requires deduplication
+  synthetic_overlay:
+    modifier_requires:
+      M-DEV-001: [M-DEV-002, M-DEV-003]
+      M-DEV-002: [M-QLT-003]
+      M-DEV-003: [M-QLT-003]
+  input: {UNPACK: G-001, MODS: [M-DEV-001], TASK: Diamond dependency test}
+  expect: {status: resolved, mods_include: [M-QLT-003, M-DEV-001, M-DEV-002, M-DEV-003], duplicate_count: 0}
+- id: IT-022
+  name: legacy_only permitted with compatibility mode
+  input: {UNPACK: 'G-007 + P-043', COMPATIBILITY_MODE: true, TASK: Legacy diagnostic}
+  expect: {status: resolved, effective_gem: G-007, effective_processor: P-043}
+- id: IT-023
+  name: deprecated cross-kind redirect permitted with compatibility mode
+  input: {UNPACK: 'G-001 + P-101', COMPATIBILITY_MODE: true, TASK: Keep-alive check}
+  expect: {status: resolved, effective_gem: G-001, effective_processor: P-101}
+- id: IT-024
+  name: legacy personal environment and formatter alias normalization
+  input: {UNPACK: 'G01 + P58 + E106 + F115', TASK: Refactor MCP stack}
+  expect: {status: resolved, effective_gem: G-001, effective_processor: P-058, effective_environment: E-008, effective_formatter: F-007}
+- id: IT-025
+  name: formatter F117 and homelab E103 preserve security gates
+  input: {UNPACK: 'G-008 + E103 + F117', MODS: [M-SEC-002], TASK: Harden compose stack}
+  expect: {status: resolved, effective_environment: E-005, effective_formatter: F-008, mods_include: [M-SEC-002, M-OPS-001], warnings_include: [F-008 MICRO_CLI]}
+- id: IT-026
+  name: formatter maps_to_modifier conflict fails closed
+  input: {UNPACK: 'G-001 + F-002', MODS: [M-FMT-002], TASK: Format conflict}
+  expect: {status: rejected, error_code: DECLARED_CONFLICT}
+- id: IT-027
+  name: exhaustive manual F116 overrides G-002 compression
+  input: {UNPACK: 'G-002 + F116', TASK: Full onboarding manual}
+  expect: {status: resolved, effective_formatter: F-006, warnings_include: [F-006 EXHAUSTIVE_MANUAL]}
+- id: IT-028
+  name: stack limit exceeded for multiple environments
+  input: {UNPACK: 'G-001 + E-001 + E-005', TASK: Conflicting environments}
+  expect: {status: rejected, error_code: STACK_LIMIT_EXCEEDED}
+- id: IT-029
+  name: critical alert F120 with RU_NET_PERIMETER E104
+  input: {UNPACK: 'G-040 + P-102 + E104 + F120', TASK: Triage routing outage}
+  expect: {status: resolved, effective_environment: E-006, effective_formatter: F-010}

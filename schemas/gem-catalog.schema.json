@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Overmind Gem Catalog v2",
+  "type": "object",
+  "required": ["schema_version", "registry", "release", "scope", "gems"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "registry": {"const": "OVERMIND_GEM_CATALOG"},
+    "release": {"type": "string"},
+    "scope": {"type": "string"},
+    "successors": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "pattern": "^G-\\d{3}$"}
+    },
+    "gems": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "legacy_id", "name", "status", "kind"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^G-\\d{3}$"},
+          "legacy_id": {"type": "string", "pattern": "^G\\d{2}$"},
+          "name": {"type": "string", "minLength": 1},
+          "status": {"enum": ["active", "restricted", "deprecated", "proposed"]},
+          "kind": {"const": "functional_gem"},
+          "authorization": {
+            "type": "object",
+            "required": ["required"],
+            "properties": {"required": {"type": "boolean"}}
+          },
+          "successor": {"type": "string", "pattern": "^G-\\d{3}$"},
+          "requires": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "excluded_tasks": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "rules": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "outputs": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

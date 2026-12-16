@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Overmind Compatibility Rules v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "registry",
+    "release",
+    "cross_domain",
+    "gem_processor_matrix",
+    "gem_modifier_requirements",
+    "modifier_conflict_pairs",
+    "authorization_matrix",
+    "successor_redirects",
+    "legacy_only_processors"
+  ],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "registry": {"const": "OVERMIND_COMPATIBILITY_RULES"},
+    "release": {"type": "string"},
+    "cross_domain": {"type": "object"},
+    "gem_processor_matrix": {"type": "object"},
+    "gem_modifier_requirements": {
+      "type": "object",
+      "additionalProperties": {"type": "array", "items": {"type": "string"}}
+    },
+    "gem_profile_bindings": {"type": "object"},
+    "processor_conflict_rules": {"type": "object"},
+    "modifier_conflict_pairs": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {"type": "string"}
+      }
+    },
+    "authorization_matrix": {
+      "type": "object",
+      "required": ["restricted_gems", "restricted_processors", "authorization_fields", "fail_mode"]
+    },
+    "successor_redirects": {
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    },
+    "legacy_only_processors": {"type": "array", "items": {"type": "string"}},
+    "compatibility_mode": {"type": "object"}
+  }
+}

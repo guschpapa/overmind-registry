@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Overmind Environment Catalog v1",
+  "type": "object",
+  "required": ["schema_version", "registry", "environments"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "registry": {"const": "OVERMIND_ENVIRONMENT_CATALOG"},
+    "release": {"type": "string"},
+    "environments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "legacy_id", "name", "status", "priority", "domain"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^E-\\d{3}$"},
+          "legacy_id": {"type": "string", "pattern": "^E\\d{2,3}$"},
+          "aliases": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^E\\d{2,3}$"}
+          },
+          "name": {"type": "string", "minLength": 1},
+          "status": {"enum": ["active", "restricted", "deprecated", "proposed"]},
+          "priority": {"type": "integer", "minimum": 0, "maximum": 1000},
+          "domain": {"type": "string", "minLength": 1},
+          "profile_hint": {"type": "string", "pattern": "^PROFILE-[A-Z0-9-]+$"},
+          "requires": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "constraints": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

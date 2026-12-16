@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Overmind Resolver Reference Spec",
+  "type": "object",
+  "required": ["schema_version", "registry", "release", "signature", "input_schema", "output_schema", "algorithm", "error_codes", "invariants"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "registry": {"const": "OVERMIND_RESOLVER_REFERENCE_SPEC"},
+    "release": {"type": "string"},
+    "signature": {"type": "string"},
+    "input_schema": {"type": "object"},
+    "output_schema": {"type": "object"},
+    "algorithm": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["step", "name", "action"],
+        "properties": {
+          "step": {"type": "integer", "minimum": 1, "maximum": 10},
+          "name": {"type": "string"},
+          "action": {"type": "string"}
+        }
+      }
+    },
+    "error_codes": {
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    },
+    "invariants": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  }
+}

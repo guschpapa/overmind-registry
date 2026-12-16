@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Overmind Modifier Catalog v1",
+  "type": "object",
+  "required": ["schema_version", "registry", "modifiers"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "registry": {"const": "OVERMIND_MODIFIER_CATALOG"},
+    "modifiers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "status", "priority"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^M-[A-Z]{3}-\\d{3}$"},
+          "name": {"type": "string", "minLength": 1},
+          "status": {"enum": ["active", "restricted", "deprecated", "proposed"]},
+          "priority": {"type": "integer", "minimum": 0, "maximum": 1000},
+          "requires": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^M-[A-Z]{3}-\\d{3}$"}
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -3,24 +3,24 @@ registry: OVERMIND_GEM_CATALOG
 release: '2'
 scope: G01-G21
 gems:
-- {id: G-001, legacy_id: G01, name: CODE_MONOLITH, status: active, kind: functional_gem}
-- {id: G-002, legacy_id: G02, name: INFORMATION_DENSITY_FILTER, status: active, kind: functional_gem}
-- {id: G-003, legacy_id: G03, name: ADVERSARIAL_REVIEW, status: active, kind: functional_gem}
-- {id: G-004, legacy_id: G04, name: OPEN_SOURCE_RESEARCH, status: restricted, kind: functional_gem, authorization: {required: true}}
-- {id: G-005, legacy_id: G05, name: SMART_VALIDATOR, status: active, kind: functional_gem}
-- {id: G-006, legacy_id: G06, name: RESILIENT_TRANSPORT_ARCHITECTURE, status: restricted, kind: functional_gem, authorization: {required: true}}
-- {id: G-007, legacy_id: G07, name: N8N_ORCHESTRATOR, status: active, kind: functional_gem}
-- {id: G-008, legacy_id: G08, name: KUBE_HARDENER, status: active, kind: functional_gem}
-- {id: G-009, legacy_id: G09, name: RUNTIME_DEBUGGER, status: active, kind: functional_gem}
-- {id: G-010, legacy_id: G10, name: AUTHORIZED_RED_TEAM, status: restricted, kind: functional_gem, authorization: {required: true}}
-- {id: G-011, legacy_id: G11, name: COMMUNICATION_FORENSICS, status: restricted, kind: functional_gem, authorization: {required: true}}
-- {id: G-012, legacy_id: G12, name: CONTROLLED_RESILIENCE_EXPERIMENT, status: restricted, kind: functional_gem, authorization: {required: true}}
-- {id: G-013, legacy_id: G13, name: ESTIMATE_RECONCILER, status: active, kind: functional_gem}
-- {id: G-014, legacy_id: G14, name: CLOUD_CAPACITY_PLANNER, status: active, kind: functional_gem}
-- {id: G-015, legacy_id: G15, name: DEVICE_PROTOCOL_DIAGNOSTICS, status: restricted, kind: functional_gem, authorization: {required: true}}
-- {id: G-016, legacy_id: G16, name: OPERATIONAL_TIMEBOX, status: deprecated, kind: functional_gem, successor: G-040}
-- {id: G-017, legacy_id: G17, name: RESOURCE_EFFICIENCY_AUDITOR, status: active, kind: functional_gem}
-- {id: G-018, legacy_id: G18, name: MISSING_DATA_DETECTOR, status: active, kind: functional_gem}
-- {id: G-019, legacy_id: G19, name: MULTIMODAL_STRUCTURE_ANALYST, status: active, kind: functional_gem}
-- {id: G-020, legacy_id: G20, name: ANALYST_PARTITIONER, status: active, kind: functional_gem}
-- {id: G-021, legacy_id: G21, name: DECISIVE_RISK_ASSESSMENT, status: active, kind: functional_gem}
+- {id: G-001, legacy_id: G01, name: CODE_MONOLITH, status: active, kind: functional_gem, rules: [Memory_Speed_Optimization, Modular_Scale_Architecture, Tag_Critical_Warnings], outputs: [DECOMPOSITION, CODE, METRICS]}
+- {id: G-002, legacy_id: G02, name: INFORMATION_DENSITY_FILTER, status: active, kind: functional_gem, rules: [Cut_Noise, Max_Information_Density, No_Full_Dump], outputs: [SIGNAL, ANOMALIES, CRITICAL_DELTAS, ACTION]}
+- {id: G-003, legacy_id: G03, name: ADVERSARIAL_REVIEW, status: active, kind: functional_gem, rules: [Find_Weak_Points, Expose_Hidden_Assumptions, Verify_Failure_Modes], outputs: [VULNERABILITY, CONTRADICTION, STRESS_CASE, HARDENING]}
+- {id: G-004, legacy_id: G04, name: OPEN_SOURCE_RESEARCH, status: restricted, kind: functional_gem, authorization: {required: true}, rules: [Structured_Queries, Tabular_JSON_Only, Confirm_Source_Correlation], outputs: [SOURCE_MAP, VERIFIED_FINDINGS, EXPLICIT_VOID]}
+- {id: G-005, legacy_id: G05, name: SMART_VALIDATOR, status: active, kind: functional_gem, rules: [Check_Hierarchy, Eliminate_Rounding_Bugs, Enforce_Numeric_Consistency], outputs: [VALIDATED_DATA, MISMATCH_LOG, RECONCILED_MATRIX]}
+- {id: G-006, legacy_id: G06, name: RESILIENT_TRANSPORT_ARCHITECTURE, status: restricted, kind: functional_gem, authorization: {required: true}, rules: [Lawful_Transport_Hardening, Protocol_Compliance, Overlay_Resilience], outputs: [OVERLAY_ARCHITECTURE, ROUTING_SPEC, RESILIENCE_CHECK]}
+- {id: G-007, legacy_id: G07, name: N8N_ORCHESTRATOR, status: active, kind: functional_gem, rules: [Strict_n8n_JSON, Idempotent_Writes, Explicit_Error_Triggers], outputs: [WORKFLOW_FLOW, JSON_SCHEMA, EDGE_CASES]}
+- {id: G-008, legacy_id: G08, name: KUBE_HARDENER, status: active, kind: functional_gem, rules: [Multi_Stage_Docker, Non_Root_Read_Only, Explicit_Resource_Limits], outputs: [DOCKERFILE_MANIFEST, SECURITY_AUDIT, HARDENED_YAML]}
+- {id: G-009, legacy_id: G09, name: RUNTIME_DEBUGGER, status: active, kind: functional_gem, rules: [Isolate_Stack_Trace, Rank_Exceptions, Verify_Root_Cause], outputs: [TRACE_ANALYSIS, ROOT_CAUSE, PATCH]}
+- {id: G-010, legacy_id: G10, name: AUTHORIZED_RED_TEAM, status: restricted, kind: functional_gem, authorization: {required: true}, rules: [Authorized_Threat_Modeling, Identify_Weak_Zones, Enforce_Defensive_Hardening], outputs: [THREAT_VECTOR, RISK_SCENARIO, COUNTERMEASURE]}
+- {id: G-011, legacy_id: G11, name: COMMUNICATION_FORENSICS, status: restricted, kind: functional_gem, authorization: {required: true}, rules: [Analyze_Cognitive_Distortions, Syntax_Pattern_Check, Flag_Inconsistencies], outputs: [DISCOURSE_ANALYSIS, INCONSISTENCY_LOG, VERIFIABLE_INDICATORS]}
+- {id: G-012, legacy_id: G12, name: CONTROLLED_RESILIENCE_EXPERIMENT, status: restricted, kind: functional_gem, authorization: {required: true}, rules: [Bounded_Fault_Injection, Verify_Fallback_Paths, Non_Standard_Edge_Testing], outputs: [FAILURE_MODE, RISK_PATTERN, MITIGATION_PLAN]}
+- {id: G-013, legacy_id: G13, name: ESTIMATE_RECONCILER, status: active, kind: functional_gem, rules: [Cross_Check_KS2_KS3_KS6a, Isolate_Hidden_Markups, Rank_Financial_Variance], outputs: [VOLUME_MISMATCH, FORMULA_BUG, SUM_CORRECTION]}
+- {id: G-014, legacy_id: G14, name: CLOUD_CAPACITY_PLANNER, status: active, kind: functional_gem, rules: [Zero_Idle_Compute, Quota_API_Compliance, Capacity_Justification], outputs: [NODE_MAP, RESOURCE_LIMITS, CAPACITY_PLAN]}
+- {id: G-015, legacy_id: G15, name: DEVICE_PROTOCOL_DIAGNOSTICS, status: restricted, kind: functional_gem, authorization: {required: true}, rules: [Inspect_Frame_Structure, Validate_State_Transitions, Safe_Diagnostic_Read], outputs: [FRAME_DECODE, PROTOCOL_STATE, DIAGNOSTIC_REPORT]}
+- {id: G-016, legacy_id: G16, name: OPERATIONAL_TIMEBOX, status: deprecated, kind: functional_gem, successor: G-040, rules: [Strict_Timebox, Present_State_Focus, Bounded_Execution], outputs: [TIMEBOX_STATUS, CORE_DIRECTIVE, PULSE]}
+- {id: G-017, legacy_id: G17, name: RESOURCE_EFFICIENCY_AUDITOR, status: active, kind: functional_gem, rules: [Measure_Overhead_Cost, Flag_Resource_Waste, Enforce_Efficiency], outputs: [EFFICIENCY_COST, NODE_EFFICIENCY, OPTIMIZATION_PLAN]}
+- {id: G-018, legacy_id: G18, name: MISSING_DATA_DETECTOR, status: active, kind: functional_gem, rules: [Detect_Information_Gaps, Extract_Missing_Constraints, Flag_Ambiguities], outputs: [SIGNAL_VOID, CRITICAL_DELTA, GAP_MAP]}
+- {id: G-019, legacy_id: G19, name: MULTIMODAL_STRUCTURE_ANALYST, status: active, kind: functional_gem, rules: [Decode_Visual_Structure, Map_Component_Links, Skeptic_Validation], outputs: [RAW_DECODE, STRUCTURAL_PATTERNS, ACTIONABLE_INSIGHT]}
+- {id: G-020, legacy_id: G20, name: ANALYST_PARTITIONER, status: active, kind: functional_gem, rules: [Isolate_Logical_Divisions, Apply_Density_Filter, Partition_Large_Context], outputs: [HIERARCHY, CRITICAL_DELTAS, VOIDS]}
+- {id: G-021, legacy_id: G21, name: DECISIVE_RISK_ASSESSMENT, status: active, kind: functional_gem, rules: [Evidence_First, Direct_Risk_Naming, No_Unjustified_Excuses], outputs: [ASSUMPTION_VOID, VERIFIED_FACT, NEXT_MOVE]}

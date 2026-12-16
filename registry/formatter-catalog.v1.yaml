@@ -1,0 +1,95 @@
+schema_version: 1.0.0
+registry: OVERMIND_FORMATTER_CATALOG
+release: '8'
+formatters:
+- id: F-001
+  legacy_id: F01
+  aliases: [F111]
+  name: HODOR_PING
+  status: active
+  priority: 700
+  constraints:
+    suppresses_prose: true
+    cannot_override: [M-SEC, M-QLT]
+    output_format: ack_status
+    description: Ultra-terse ping output; suppresses G/P prose while preserving safety gates
+- id: F-002
+  legacy_id: F02
+  name: STRICT_JSON
+  status: active
+  priority: 700
+  maps_to_modifier: M-FMT-001
+  constraints:
+    output_format: json_only
+- id: F-003
+  legacy_id: F03
+  name: MARKDOWN_RFC
+  status: active
+  priority: 700
+  maps_to_modifier: M-FMT-002
+  constraints:
+    output_format: markdown_rfc
+- id: F-004
+  legacy_id: F04
+  name: DIFF_ONLY
+  status: active
+  priority: 700
+  maps_to_modifier: M-FMT-003
+  constraints:
+    output_format: unified_diff
+- id: F-005
+  legacy_id: F05
+  name: RU_EXPLAIN_EN_CODE
+  status: active
+  priority: 700
+  maps_to_modifier: M-FMT-004
+  constraints:
+    output_format: ru_prose_en_code
+- id: F-006
+  legacy_id: F06
+  aliases: [F116]
+  name: EXHAUSTIVE_MANUAL
+  status: active
+  priority: 700
+  constraints:
+    output_format: exhaustive_manual
+    overrides_gems: [G-002]
+    description: Step-by-step detailed guide with explicit edge cases; overrides compression gems
+- id: F-007
+  legacy_id: F07
+  aliases: [F115]
+  name: STRUCTURED_SPEC
+  status: active
+  priority: 700
+  constraints:
+    output_format: structured_spec
+    description: Strict heading hierarchy, production docstrings, and formal contracts
+- id: F-008
+  legacy_id: F117
+  aliases: [F08]
+  name: MICRO_CLI
+  status: active
+  priority: 700
+  constraints:
+    output_format: raw_code_block
+    suppresses_prose: true
+    cannot_override: [M-SEC, M-QLT]
+    description: Executable code or CLI payload only with minimal inline comments
+- id: F-009
+  legacy_id: F118
+  aliases: [F09]
+  name: FUZZ_VECTORS
+  status: active
+  priority: 700
+  constraints:
+    output_format: fuzz_payloads
+    description: Unfiltered edge-case inputs and broken boundary test vectors
+- id: F-010
+  legacy_id: F120
+  aliases: [F10]
+  name: CRITICAL_ALERT
+  status: active
+  priority: 700
+  constraints:
+    output_format: incident_alert
+    description: High-visibility incident alert with explicit blast radius and immediate action block

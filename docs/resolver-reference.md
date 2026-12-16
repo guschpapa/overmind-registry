@@ -23,3 +23,6 @@
 | RESTRICTED_NO_AUTH | Restricted без authorization |
 | LEGACY_NOT_COMPATIBLE | legacy_only без compatibility_mode |
 | VALIDATION_FAILED | Валидатор не прошел |
+| PROFILE_NOT_FOUND | Профиль не найден в modifier-profiles |
+| SCOPE_MISMATCH | Задача попадает в excluded_tasks выбранного Gem |
+| STACK_LIMIT_EXCEEDED | Превышен лимит стека (макс. 2 G, 1 P, 1 E, 1 F) |

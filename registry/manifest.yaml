@@ -1,0 +1,58 @@
+schema_version: 1.0.0
+registry: OVERMIND_REGISTRY_MANIFEST
+version: 2.0.0
+files:
+  gem_catalogs:
+    - path: registry/gem-catalog.v2.part-a.yaml
+      schema: schemas/gem-catalog.schema.json
+    - path: registry/gem-catalog.v2.part-b.yaml
+      schema: schemas/gem-catalog.schema.json
+  processor_catalogs:
+    - path: registry/processor-catalog.v2.part-a.yaml
+      schema: schemas/processor-catalog.schema.json
+    - path: registry/processor-catalog.v2.part-b.yaml
+      schema: schemas/processor-catalog.schema.json
+  modifier_catalog:
+    path: registry/modifier-catalog.v1.yaml
+    schema: schemas/modifier-catalog.schema.json
+  environment_catalog:
+    path: registry/environment-catalog.v1.yaml
+    schema: schemas/environment-catalog.schema.json
+  formatter_catalog:
+    path: registry/formatter-catalog.v1.yaml
+    schema: schemas/formatter-catalog.schema.json
+  modifier_profiles:
+    v1:
+      path: registry/modifier-profiles.v1.yaml
+      schema: schemas/modifier-profiles.schema.json
+    v2:
+      path: registry/modifier-profiles.v2.yaml
+      schema: schemas/modifier-profiles.schema.json
+  legacy_migration_map:
+    path: registry/legacy-migration-map.v1.yaml
+    schema: schemas/legacy-migration-map.schema.json
+  compatibility_rules:
+    path: registry/compatibility-rules.v1.yaml
+    schema: schemas/compatibility-rules.schema.json
+  resolver_spec:
+    path: registry/resolver-reference.spec.yaml
+    schema: schemas/resolver-spec.schema.json
+  integration_tests:
+    path: registry/resolver-integration-tests.yaml
+    schema: schemas/integration-test.schema.json
+  metadata:
+    schema: registry/registry-schema.yaml
+    taxonomy: registry/modifier-taxonomy.yaml
+    roadmap: registry/roadmap.yaml
+    release_report: registry/release-validation-report.yaml
+  test_matrices:
+    gems:
+      - registry/gem-test-matrix.part-a.yaml
+      - registry/gem-test-matrix.part-b.yaml
+    processors:
+      - registry/processor-test-matrix.part-a.yaml
+      - registry/processor-test-matrix.part-b.yaml
+    modifiers:
+      - registry/modifier-test-matrix.v1.yaml
+    registry:
+      - registry/registry-test-matrix.v2.yaml

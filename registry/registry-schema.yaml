@@ -2,15 +2,27 @@ schema_version: 2.0.0
 registry: OVERMIND_REGISTRY_SCHEMA
 invariants:
 - Platform policy overrides all
-- G=function, P=reasoning+presentation, M=policy
+- G=function, P=reasoning+presentation, E=environment, F=output_format, M=policy
 - Restricted requires authorization
 - Fail closed on unknown/conflict/cycle
+platform_policy:
+  L0_GROUNDING_GATE:
+    rule: NO_TOOL_NO_DUMP
+    description: Never fabricate logs, CVEs, hex dumps, file paths, or metrics; emit EXPLICIT_VOID when required evidence is missing.
+  L1_SANDBOX_STYLE_BARRIER:
+    rule: STRICT_CODE_AND_DATA_BARRIER
+    description: Processor tone and CHAOS_SCALE are strictly forbidden inside code, YAML/JSON, formulas, IPs, and dates.
+  L2_CORE_LAYERS:
+    roles: [Analyst, Architect, Skeptic]
+    description: Internal decomposition, structural design, and adversarial risk verification run on every non-trivial task.
 priority_order:
 - platform_policy
 - M-SEC
 - M-QLT
+- F-*
 - M-FMT
 - GEM
+- E-*
 - M-ARC
 - M-DEV
 - M-OPS
