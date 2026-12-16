@@ -1,22 +1,59 @@
 # Overmind Registry
 
-Версионируемый runtime-реестр мультиагентной системы **Overmind**: функциональные Gems (G-001–G-042), семантические Processors (P-043–P-102), исполнимые политики-модификаторы (M-*) и композиционные профили (PROFILE-*).
+**Overmind Registry** — это детерминированный, fail-closed реестр, резолвер зависимостей и компилятор runtime-промптов для мультиагентной системы **Overmind v2**.
+
+## Зачем это нужно (какую боль закрывает)
+
+При работе с LLM-агентами через разрозненные системные промпты быстро возникают одни и те же проблемы:
+1. **Хаос и дрейф промптов:** роли, ограничения безопасности, окружение и формат ответа смешаны в одном текстовом файле, который ломается при первой правке.
+2. **Персона ломает факты и безопасность:** «яркая» стилистика ответа начинает выдумывать логи, ослаблять проверки качества или обходить ограничения.
+3. **Скрытые конфликты и циклы:** разные модули требуют несовместимые форматы вывода (например, `STRICT_JSON` и `MARKDOWN_RFC`) или зацикливают зависимости.
+4. **Нет воспроизводимости:** непонятно, почему агент применил те или иные правила и что именно попало в итоговый контекст.
+
+**Overmind Registry** превращает сборку контекста агента в проверяемый инженерный конвейер:
+- **6 разделённых слоёв:** функция (`G-*`), когнитивная подача (`P-*`), реальная среда (`E-*`), формат вывода (`F-*`), исполнимые политики (`M-*`) и композиционные профили (`PROFILE-*`).
+- **Жёсткая иерархия приоритетов:** барьеры платформы (`L0/L1/L2`) и политики безопасности/качества (`M-SEC`, `M-QLT`) **никогда** не переопределяются персоной, форматом или параметром `CHAOS_SCALE`.
+- **Fail-closed:** неизвестный ID, цикл в `requires`, конфликт модификаторов, превышение лимита стека или вызов `restricted`-модуля без `AUTHORIZATION` приводят к немедленному отказу с точным кодом ошибки и трассировкой (`--explain`).
 
 ## Слои
 
 | Слой | Сущности | Назначение |
 |---|---|---|
-| Gem | 42 | Функциональная декомпозиция |
-| Processor | 60 | Когнитивный режим и подача |
-| Modifier | 24 | Проверяемые политики исполнения |
-| Profile | 3 | Композиции: Bitrix24, n8n, K8s |
+| Gem (`G-*`) | 42 | Функциональная декомпозиция, правила (`rules`) и целевые артефакты (`outputs`) |
+| Processor (`P-*`) | 60 | Когнитивный режим и нейтральная подача (`no_character_imitation`) |
+| Environment (`E-*`) | 12 | Якоря реальной среды (`LOCAL_DEV`, `N8N`, `K8S`, `HOMELAB_TRIXIE`, `AI_STACK_LOCAL` и др.) |
+| Formatter (`F-*`) | 10 | Геометрия и формат вывода (`HODOR_PING`, `STRICT_JSON`, `MICRO_CLI`, `CRITICAL_ALERT` и др.) |
+| Modifier (`M-*`) | 24 | Проверяемые политики исполнения (`M-SEC`, `M-QLT`, `M-FMT`, `M-DEV`, `M-OPS`, `M-AGT`) |
+| Profile (`PROFILE-*`) | 3 | Готовые композиции политик: `BITRIX24_ONPREM`, `N8N_PRODUCTION`, `K8S_HARDENED` |
+
+## Быстрый старт (CLI)
+
+```bash
+# Установка в editable-режиме (или запуск напрямую через python -m)
+pip install -e ".[dev]"
+
+# Проверка схем, ссылочной целостности, секретов, drift и 100% покрытия кодов ошибок
+overmind-registry validate --strict-tests
+
+# Резолв стека с пошаговой трассировкой решений
+overmind-registry resolve --unpack "G07 + P59 + E106 + F115" --profile N8N_PRODUCTION --task "Sync deals" --explain --json
+
+# Компиляция готового runtime-промпта (L0/L1/L2 + активный стек)
+overmind-registry compile --unpack "G01 + P58 + E106 + F117" --task "Refactor MCP stack"
+
+# Прогон интеграционных и unit-тестов
+overmind-registry test --json
+python -m pytest
+```
+
+Без установки пакета в `PATH` те же команды работают из корня репозитория через `python -m overmind_registry.cli ...` и `python -m overmind_registry.validate --strict-tests`.
 
 ## Lifecycle
 
 - `active` — штатное использование
-- `restricted` — authorized scope; без авторизации fail closed
-- `deprecated` — алиас совместимости
-- `legacy_only` — не выбирается без compatibility_mode
+- `restricted` — authorized scope; без `AUTHORIZATION` (`owner`, `purpose`, `scope`) fail closed
+- `deprecated` — устаревший алиас совместимости (редирект на `successor`)
+- `legacy_only` — не выбирается без `COMPATIBILITY_MODE: true`
 
 ## Дорожная карта
 
@@ -31,11 +68,13 @@
 | 6 | Compatibility + resolver | done |
 | 7 | Profiles v2 + migration guide | done |
 
+Пост-релизные этапы: P0/P1 (пакет `overmind_registry`, JSON-схемы, 10-шаговый резолвер, CLI) и P2 (`E-001..E-012`, `F-001..F-010`, компилятор промптов `compile`, генератор `gen-docs`) — **выполнены**. Впереди P3 (`M-DAT`, `M-INT`).
+
 ## Синтаксис
 
 ```text
 [OVERMIND_INIT]:
-  UNPACK G-007 + P-059
+  UNPACK G-007 + P-059 + E-008 + F-007
   // PROFILE: N8N_PRODUCTION
   // MODS: M-AGT-001, M-QLT-004
   // RUNTIME: language=ru; output=workflow_spec; side_effects=plan_only
@@ -47,10 +86,20 @@
 ## Инварианты
 
 ```text
-Platform policy > M-SEC > M-QLT > M-FMT > GEM > M-* > PROCESSOR > defaults
+Platform policy (L0 > L1 > L2) > M-SEC > M-QLT > F-* > M-FMT > GEM > E-* > M-* > PROCESSOR > defaults
 ```
 
-- Processor не переопределяет M-SEC / M-QLT / M-FMT.
-- CHAOS_SCALE не отменяет валидацию и авторизацию.
-- Неизвестный ID, конфликт, цикл -> fail closed.
-- Side effects требуют explicit approval.
+- Processor, Formatter и `CHAOS_SCALE` не переопределяют `M-SEC` / `M-QLT` и барьеры `L0/L1`.
+- Лимит стека: максимум `2 G, 1 P, 1 E, 1 F` (`STACK_LIMIT_EXCEEDED`).
+- Неизвестный ID, конфликт, цикл, отсутствие авторизации -> fail closed.
+- Side effects требуют explicit approval (`M-SEC-004`).
+
+## Документация
+
+- [docs/architecture.md](docs/architecture.md) — модель слоёв, приоритеты и restricted-гейт
+- [docs/resolver-reference.md](docs/resolver-reference.md) — 10-шаговый алгоритм и 9 кодов ошибок
+- [docs/catalog-reference.md](docs/catalog-reference.md) — автогенерируемый справочник всех 148 сущностей (`gen-docs`)
+- [docs/migration-guide.md](docs/migration-guide.md) — миграция legacy-вызовов в формат v2
+- [docs/adr-001-resolver-engine.md](docs/adr-001-resolver-engine.md) — ADR по движку резолвера
+- [docs/p1-report.md](docs/p1-report.md) и [docs/p2-report.md](docs/p2-report.md) — отчёты о реализации P1 и P2
+- [AGENTS.md](AGENTS.md) — инженерный гайд и команды проверки
