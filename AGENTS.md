@@ -20,8 +20,8 @@ overmind-registry test --json
 # Resolve a stack with step-by-step decision trace
 overmind-registry resolve --unpack "G07 + P59" --profile N8N_PRODUCTION --task "Sync deals" --explain --json
 
-# Compile a layered runtime prompt (L0/L1/L2 + active stack)
-overmind-registry compile --unpack "G01 + P58 + E106 + F117" --task "Refactor MCP stack"
+# Compile a layered runtime prompt (xml_frontier with prefix-caching, or compact_local)
+overmind-registry compile --unpack "G01 + P58 + E106 + F117" --task "Refactor MCP stack" --target xml_frontier
 
 # Regenerate docs/catalog-reference.md from YAML catalogs
 overmind-registry gen-docs
@@ -40,7 +40,7 @@ Resolution follows a deterministic 10-step fail-closed pipeline:
 5. **Scope & Status Gate**: Enforce `excluded_tasks` (`SCOPE_MISMATCH`), `restricted` authorization (`RESTRICTED_NO_AUTH`), and `legacy_only`/`deprecated` compatibility (`LEGACY_NOT_COMPATIBLE`, redirect cycle guard).
 6. **Check Conflicts**: Symmetric check of `modifier_conflict_pairs` (`DECLARED_CONFLICT`, including conflicts pulled in via formatter `maps_to_modifier`).
 7. **Deterministic Sort & Warnings**: Sort effective modifiers by `(schema_layer_rank, -priority, id)` per `registry/registry-schema.yaml` (`M-SEC > M-QLT > F-* > M-FMT > GEM > E-* > other M-* > PROCESSOR`) and collect `collision_warnings`.
-8. **Apply, Compile & Verify (`resolver.py` + `compiler.py`)**: Merge `RUNTIME` without negating non-overridable `M-SEC-004` / `M-QLT-004` / `M-AGT-001` invariants (`VALIDATION_FAILED`), emit `ExecutionPlan` + `TraceEvent[]`, and compile `L0/L1/L2` runtime prompts via `compile_prompt`.
+8. **Apply, Compile & Verify (`resolver.py` + `compiler.py`)**: Merge `RUNTIME` without negating non-overridable `M-SEC-004` / `M-QLT-004` / `M-AGT-001` invariants (`VALIDATION_FAILED`), emit `ExecutionPlan` + `TraceEvent[]`, and compile prefix-cache-split `xml_frontier` or `compact_local` prompts via `compile_prompt`.
 
 ## Rules for Adding Tests & Entities
 1. **Integration tests (`registry/resolver-integration-tests.yaml`)**: Must conform to `schemas/integration-test.schema.json` (`id: IT-###`; supports `ENV`, `FORMAT`, `effective_environment`, `effective_formatter`, `warnings_include`). Use `synthetic_overlay` for testing hypothetical `requires` cycles or diamonds without mutating production catalogs.

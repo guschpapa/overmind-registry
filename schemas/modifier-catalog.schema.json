@@ -20,6 +20,15 @@
           "requires": {
             "type": "array",
             "items": {"type": "string", "pattern": "^M-[A-Z]{3}-\\d{3}$"}
+          },
+          "directive": {"type": "string", "minLength": 1},
+          "effects": {
+            "type": "object",
+            "properties": {
+              "required": {"type": "array", "items": {"type": "string"}},
+              "prohibited": {"type": "array", "items": {"type": "string"}}
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": false

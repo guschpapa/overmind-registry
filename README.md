@@ -23,8 +23,8 @@
 | Processor (`P-*`) | 60 | Когнитивный режим и нейтральная подача (`no_character_imitation`) |
 | Environment (`E-*`) | 12 | Якоря реальной среды (`LOCAL_DEV`, `N8N`, `K8S`, `HOMELAB_TRIXIE`, `AI_STACK_LOCAL` и др.) |
 | Formatter (`F-*`) | 10 | Геометрия и формат вывода (`HODOR_PING`, `STRICT_JSON`, `MICRO_CLI`, `CRITICAL_ALERT` и др.) |
-| Modifier (`M-*`) | 24 | Проверяемые политики исполнения (`M-SEC`, `M-QLT`, `M-FMT`, `M-DEV`, `M-OPS`, `M-AGT`) |
-| Profile (`PROFILE-*`) | 3 | Готовые композиции политик: `BITRIX24_ONPREM`, `N8N_PRODUCTION`, `K8S_HARDENED` |
+| Modifier (`M-*`) | 32 | Проверяемые политики исполнения (`M-SEC`, `M-QLT`, `M-FMT`, `M-DEV`, `M-OPS`, `M-AGT`, `M-DAT`, `M-INT`) |
+| Profile (`PROFILE-*`) | 5 | Готовые композиции политик: `BITRIX24_ONPREM`, `N8N_PRODUCTION`, `K8S_HARDENED`, `SUPABASE`, `GITHUB_ACTIONS` |
 
 ## Быстрый старт (CLI)
 
@@ -38,8 +38,9 @@ overmind-registry validate --strict-tests
 # Резолв стека с пошаговой трассировкой решений
 overmind-registry resolve --unpack "G07 + P59 + E106 + F115" --profile N8N_PRODUCTION --task "Sync deals" --explain --json
 
-# Компиляция готового runtime-промпта (L0/L1/L2 + активный стек)
-overmind-registry compile --unpack "G01 + P58 + E106 + F117" --task "Refactor MCP stack"
+# Компиляция готового runtime-промпта (xml_frontier с prefix-caching или compact_local для локальных моделей)
+overmind-registry compile --unpack "G01 + P58 + E106 + F117" --task "Refactor MCP stack" --target xml_frontier
+overmind-registry compile --unpack "G01 + P58 + E106 + F117" --task "Refactor MCP stack" --target compact_local
 
 # Прогон интеграционных и unit-тестов
 overmind-registry test --json
@@ -68,7 +69,7 @@ python -m pytest
 | 6 | Compatibility + resolver | done |
 | 7 | Profiles v2 + migration guide | done |
 
-Пост-релизные этапы: P0/P1 (пакет `overmind_registry`, JSON-схемы, 10-шаговый резолвер, CLI) и P2 (`E-001..E-012`, `F-001..F-010`, компилятор промптов `compile`, генератор `gen-docs`) — **выполнены**. Впереди P3 (`M-DAT`, `M-INT`).
+Пост-релизные этапы P0–P3 выполнены: пакет `overmind_registry`, 10 JSON-схем, 10-шаговый резолвер, `E-001..E-012`, `F-001..F-010`, домены `M-DAT`/`M-INT` (32 модификатора), профили `SUPABASE`/`GITHUB_ACTIONS` и мульти-таргетный компилятор промптов (`xml_frontier` / `compact_local` с prefix-caching и eval-тестами).
 
 ## Синтаксис
 

@@ -131,3 +131,11 @@ tests:
   name: critical alert F120 with RU_NET_PERIMETER E104
   input: {UNPACK: 'G-040 + P-102 + E104 + F120', TASK: Triage routing outage}
   expect: {status: resolved, effective_environment: E-006, effective_formatter: F-010}
+- id: IT-030
+  name: supabase profile with M-DAT and M-INT modifiers
+  input: {UNPACK: 'G-007 + P-058 + E-008', PROFILE: SUPABASE, TASK: Design RLS schema and typed edge API}
+  expect: {status: resolved, effective_environment: E-008, mods_include: [M-DAT-001, M-DAT-002, M-DAT-003, M-INT-001]}
+- id: IT-031
+  name: github actions profile with context budget and webhook security
+  input: {UNPACK: 'G-008 + P-084', PROFILE: GITHUB_ACTIONS, MODS: [M-INT-002], TASK: Harden CI webhook pipeline}
+  expect: {status: resolved, mods_include: [M-DAT-004, M-INT-002, M-INT-003, M-INT-004]}

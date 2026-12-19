@@ -70,3 +70,45 @@ profiles:
   runtime_defaults:
     side_effects: plan_only
     deploy_strategy: progressive
+- id: PROFILE-SUPABASE
+  version: 2.1.0
+  name: SUPABASE
+  domain: Supabase PostgreSQL, RLS, Edge Functions, and typed APIs
+  recommended_gems: [G-005, G-007, G-023]
+  recommended_processors: [P-058, P-069, P-100]
+  mods:
+  - {id: M-FMT-004, name: RU_EXPLAIN_EN_CODE}
+  - {id: M-QLT-001, name: ACCEPTANCE_CRITERIA}
+  - {id: M-QLT-004, name: NO_UNVERIFIED_CLAIMS}
+  - {id: M-SEC-001, name: UNTRUSTED_INPUT_QUARANTINE}
+  - {id: M-SEC-002, name: SECRET_REDACTION}
+  - {id: M-SEC-003, name: LEAST_PRIVILEGE}
+  - {id: M-SEC-004, name: HUMAN_APPROVAL_GATE}
+  - {id: M-DAT-001, name: SCHEMA_CONTRACT_FIRST}
+  - {id: M-DAT-002, name: PII_MINIMIZATION}
+  - {id: M-DAT-003, name: MIGRATION_REVERSIBLE}
+  - {id: M-INT-001, name: API_CONTRACT_TYPED}
+  runtime_defaults:
+    side_effects: plan_only
+    rls_enforced: true
+- id: PROFILE-GITHUB-ACTIONS
+  version: 2.1.0
+  name: GITHUB_ACTIONS
+  domain: CI/CD workflows, artifact verification, and supply-chain hardening
+  recommended_gems: [G-003, G-008, G-042]
+  recommended_processors: [P-044, P-079, P-084]
+  mods:
+  - {id: M-FMT-004, name: RU_EXPLAIN_EN_CODE}
+  - {id: M-QLT-001, name: ACCEPTANCE_CRITERIA}
+  - {id: M-QLT-003, name: SELF_REVIEW}
+  - {id: M-SEC-002, name: SECRET_REDACTION}
+  - {id: M-SEC-003, name: LEAST_PRIVILEGE}
+  - {id: M-SEC-004, name: HUMAN_APPROVAL_GATE}
+  - {id: M-DEV-001, name: TESTS_FIRST}
+  - {id: M-DEV-003, name: ROLLBACK_PLAN}
+  - {id: M-DAT-004, name: CONTEXT_BUDGET_GUARD}
+  - {id: M-INT-003, name: CIRCUIT_BREAKER_TIMEOUT}
+  - {id: M-INT-004, name: TOOL_SCHEMA_STRICT}
+  runtime_defaults:
+    side_effects: plan_only
+    permissions: read_all_default

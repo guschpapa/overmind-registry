@@ -545,7 +545,11 @@ def resolve(init: OvermindInit, bundle: RegistryBundle) -> ExecutionPlan | Rejec
         effective_profile=effective_profile,
         effective_modifiers=sorted_mods,
         applied_requirements=applied_ids,
-        validations_to_run=[m for m in applied_ids if m.startswith(("M-SEC-", "M-QLT-", "M-AGT-"))],
+        validations_to_run=[
+            m
+            for m in applied_ids
+            if m.startswith(("M-SEC-", "M-QLT-", "M-AGT-", "M-DAT-", "M-INT-"))
+        ],
         authorization_verified=auth_ok,
         chaos_scale=init.chaos_scale,
         duplicate_count=len(applied_ids) - len(set(applied_ids)),

@@ -85,8 +85,14 @@ def _validate_referential_integrity(bundle: RegistryBundle, errors: list[str]) -
         errors.append(f"Expected 42 gems, found {len(bundle.gems)}")
     if len(bundle.processors) != 60:
         errors.append(f"Expected 60 processors, found {len(bundle.processors)}")
-    if len(bundle.modifiers) != 24:
-        errors.append(f"Expected 24 modifiers, found {len(bundle.modifiers)}")
+    if len(bundle.modifiers) != 32:
+        errors.append(f"Expected 32 modifiers, found {len(bundle.modifiers)}")
+    for mid, mod in bundle.modifiers.items():
+        if not mod.get("directive"):
+            errors.append(f"Modifier {mid} missing directive")
+    for pid, proc in bundle.processors.items():
+        if proc.get("status") in {"active", "restricted"} and not proc.get("reasoning_hint"):
+            errors.append(f"Processor {pid} ({proc.get('status')}) missing reasoning_hint")
     if len(bundle.environments) != 12:
         errors.append(f"Expected 12 environments, found {len(bundle.environments)}")
     if len(bundle.formatters) != 10:

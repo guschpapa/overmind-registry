@@ -2,7 +2,7 @@
 
 # Overmind Registry v2 — Catalog Reference
 
-Inventory: **42 Gems** | **60 Processors** | **12 Environments** | **10 Formatters** | **24 Modifiers** | **3 Profiles**
+Inventory: **42 Gems** | **60 Processors** | **12 Environments** | **10 Formatters** | **32 Modifiers** | **5 Profiles**
 
 ## Priority Order
 
@@ -95,6 +95,10 @@ Inventory: **42 Gems** | **60 Processors** | **12 Environments** | **10 Formatte
 | `M-AGT-002` | `RETRY_BACKOFF` | 750 | `active` |
 | `M-AGT-003` | `TOOL_CALL_GUARD` | 750 | `active` |
 | `M-AGT-004` | `STATE_EXPLICIT` | 750 | `active` |
+| `M-DAT-001` | `SCHEMA_CONTRACT_FIRST` | 750 | `active` |
+| `M-DAT-002` | `PII_MINIMIZATION` | 750 | `active` |
+| `M-DAT-003` | `MIGRATION_REVERSIBLE` | 750 | `active` |
+| `M-DAT-004` | `CONTEXT_BUDGET_GUARD` | 750 | `active` |
 | `M-DEV-001` | `TESTS_FIRST` | 600 | `active` |
 | `M-DEV-002` | `SMALL_REVIEWABLE_DIFFS` | 600 | `active` |
 | `M-DEV-003` | `ROLLBACK_PLAN` | 600 | `active` |
@@ -103,6 +107,10 @@ Inventory: **42 Gems** | **60 Processors** | **12 Environments** | **10 Formatte
 | `M-FMT-002` | `MARKDOWN_RFC` | 700 | `active` |
 | `M-FMT-003` | `DIFF_ONLY` | 700 | `active` |
 | `M-FMT-004` | `RU_EXPLAIN_EN_CODE` | 700 | `active` |
+| `M-INT-001` | `API_CONTRACT_TYPED` | 700 | `active` |
+| `M-INT-002` | `WEBHOOK_SIGNATURE_VERIFY` | 700 | `active` |
+| `M-INT-003` | `CIRCUIT_BREAKER_TIMEOUT` | 700 | `active` |
+| `M-INT-004` | `TOOL_SCHEMA_STRICT` | 700 | `active` |
 | `M-OPS-001` | `NONROOT_READONLY` | 750 | `active` |
 | `M-OPS-002` | `RESOURCE_LIMITS_REQUIRED` | 750 | `active` |
 | `M-OPS-003` | `OBSERVABILITY_BASELINE` | 750 | `active` |

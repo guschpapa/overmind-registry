@@ -26,7 +26,7 @@ def test_cli_validate_test_and_resolve_json(capsys) -> None:
     assert rc_test == 0
     test_payload = json.loads(capsys.readouterr().out)
     assert test_payload["error_codes"]["coverage_pct"] == 100.0
-    assert test_payload["modifiers"]["covered_count"] == 24
+    assert test_payload["modifiers"]["covered_count"] == 32
 
     rc_res = cli_main(
         [
@@ -65,10 +65,11 @@ def test_cli_compile_and_gen_docs(capsys, tmp_path) -> None:
     )
     assert rc_cmp == 0
     prompt = capsys.readouterr().out
-    assert "L0 GROUNDING_GATE" in prompt
-    assert "L1 SANDBOX_STYLE_BARRIER" in prompt
-    assert "L2 CORE_LAYERS" in prompt
-    assert "HOMELAB" not in prompt
+    assert "<platform_policy>" in prompt
+    assert "<l0_grounding" in prompt
+    assert "<l1_style_barrier" in prompt
+    assert "<l2_core_layers" in prompt
+    assert "<!-- CACHE_BOUNDARY -->" in prompt
     assert "AI_STACK_LOCAL" in prompt
     assert "MICRO_CLI" in prompt
     assert "Memory_Speed_Optimization" in prompt

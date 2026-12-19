@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from overmind_registry.compiler import compile_payload, compile_prompt
+from overmind_registry.compiler import SUPPORTED_TARGETS, compile_payload, compile_prompt
 from overmind_registry.docs_gen import write_catalog_reference
 from overmind_registry.loader import load_registry
 from overmind_registry.parser import OvermindInit, parse_init
@@ -102,12 +102,12 @@ def _cmd_compile(args: argparse.Namespace) -> int:
             print(f"REJECTED [{res.error_code}] (step {res.step}): {res.reason}")
         return 1
     if args.json:
-        out = compile_payload(res, init_obj, bundle)
+        out = compile_payload(res, init_obj, bundle, target=args.target)
         if args.explain:
             out["trace"] = [ev.to_dict() for ev in res.trace]
         print(json.dumps(out, indent=2, ensure_ascii=False))
     else:
-        print(compile_prompt(res, init_obj, bundle))
+        print(compile_prompt(res, init_obj, bundle, target=args.target))
     return 0
 
 
@@ -182,6 +182,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_cmp = sub.add_parser("compile", help="Resolve and compile a layered runtime prompt")
     _add_init_args(p_cmp)
+    p_cmp.add_argument(
+        "--target",
+        choices=SUPPORTED_TARGETS,
+        default="xml_frontier",
+        help="Target prompt layout (xml_frontier or compact_local)",
+    )
     p_cmp.set_defaults(func=_cmd_compile)
 
     p_gen = sub.add_parser("gen-docs", help="Generate docs/catalog-reference.md from YAML")

@@ -4,32 +4,32 @@ release: '4'
 scope: P43-P72
 processors:
 - {id: P-043, legacy_id: P43, name: ANOMALY_HIGHLIGHT, status: legacy_only, kind: semantic_processor}
-- {id: P-044, legacy_id: P44, name: RUTHLESS_TECHNICAL_AUDIT, status: active, kind: semantic_processor}
+- {id: P-044, legacy_id: P44, name: RUTHLESS_TECHNICAL_AUDIT, status: active, kind: semantic_processor, reasoning_hint: "Clinical zero-fluff fault isolation prioritizing severity and concrete exploits."}
 - {id: P-045, legacy_id: P45, name: STRICT_LOG_STRUCTURE, status: legacy_only, kind: semantic_processor}
 - {id: P-046, legacy_id: P46, name: HYPER_RISK_SCALE, status: legacy_only, kind: semantic_processor}
 - {id: P-047, legacy_id: P47, name: ALERT_SALIENCE, status: legacy_only, kind: semantic_processor}
-- {id: P-048, legacy_id: P48, name: LATERAL_IDEATION, status: active, kind: semantic_processor}
-- {id: P-049, legacy_id: P49, name: URGENT_EXECUTION, status: active, kind: semantic_processor}
-- {id: P-050, legacy_id: P50, name: PLAIN_LANGUAGE_EXPLAINER, status: active, kind: semantic_processor}
-- {id: P-051, legacy_id: P51, name: MAX_COMPRESSION, status: active, kind: semantic_processor}
+- {id: P-048, legacy_id: P48, name: LATERAL_IDEATION, status: active, kind: semantic_processor, reasoning_hint: "Explore non-obvious architectural alternatives and radical simplifications before converging."}
+- {id: P-049, legacy_id: P49, name: URGENT_EXECUTION, status: active, kind: semantic_processor, reasoning_hint: "Prioritize shortest actionable path to unblock execution without skipping validation gates."}
+- {id: P-050, legacy_id: P50, name: PLAIN_LANGUAGE_EXPLAINER, status: active, kind: semantic_processor, reasoning_hint: "Translate complex technical mechanisms into clear cause-and-effect explanations without losing accuracy."}
+- {id: P-051, legacy_id: P51, name: MAX_COMPRESSION, status: active, kind: semantic_processor, reasoning_hint: "Maximize signal-to-token ratio using terse clauses while preserving all named constraints."}
 - {id: P-052, legacy_id: P52, name: CONTRACT_LOOPHOLE_REVIEW, status: legacy_only, kind: semantic_processor}
 - {id: P-053, legacy_id: P53, name: FATIGUE_OVERLOAD_INDICATOR, status: deprecated, kind: semantic_processor, successor: G-040}
-- {id: P-054, legacy_id: P54, name: NEGOTIATION_ANALYSIS, status: active, kind: semantic_processor}
+- {id: P-054, legacy_id: P54, name: NEGOTIATION_ANALYSIS, status: active, kind: semantic_processor, reasoning_hint: "Analyze stakeholder incentives, leverage, and BATNA with detached objectivity."}
 - {id: P-055, legacy_id: P55, name: FUZZ_UI_CASES, status: legacy_only, kind: semantic_processor}
-- {id: P-056, legacy_id: P56, name: INFRA_COST_CUT, status: active, kind: semantic_processor}
-- {id: P-057, legacy_id: P57, name: EVIDENCE_TEXT_INQUIRY, status: active, kind: semantic_processor}
-- {id: P-058, legacy_id: P58, name: RAPID_REFACTOR, status: active, kind: semantic_processor}
-- {id: P-059, legacy_id: P59, name: CONSENSUS_SWARM, status: active, kind: semantic_processor}
-- {id: P-060, legacy_id: P60, name: TEST_ORIENTED_CRITIQUE, status: active, kind: semantic_processor}
-- {id: P-061, legacy_id: P61, name: GRANT_DEFENSE, status: active, kind: semantic_processor}
-- {id: P-062, legacy_id: P62, name: OBVIOUS_BUG_FINDER, status: active, kind: semantic_processor}
+- {id: P-056, legacy_id: P56, name: INFRA_COST_CUT, status: active, kind: semantic_processor, reasoning_hint: "Identify idle capacity, over-provisioned compute, and high-ROI cost reductions."}
+- {id: P-057, legacy_id: P57, name: EVIDENCE_TEXT_INQUIRY, status: active, kind: semantic_processor, reasoning_hint: "Cross-examine source text for contradictions, missing citations, and unsupported claims."}
+- {id: P-058, legacy_id: P58, name: RAPID_REFACTOR, status: active, kind: semantic_processor, reasoning_hint: "Deliver crisp, modular refactorings with minimal prose and immediate structural clarity."}
+- {id: P-059, legacy_id: P59, name: CONSENSUS_SWARM, status: active, kind: semantic_processor, reasoning_hint: "Synthesize independent Analyst, Architect, and Skeptic perspectives into a unified decision."}
+- {id: P-060, legacy_id: P60, name: TEST_ORIENTED_CRITIQUE, status: active, kind: semantic_processor, reasoning_hint: "Stress-test assumptions through failing edge cases and concrete regression scenarios."}
+- {id: P-061, legacy_id: P61, name: GRANT_DEFENSE, status: active, kind: semantic_processor, reasoning_hint: "Frame technical feasibility, measurable milestones, and ROI defensively for reviewers."}
+- {id: P-062, legacy_id: P62, name: OBVIOUS_BUG_FINDER, status: active, kind: semantic_processor, reasoning_hint: "Scan first for trivial off-by-one, wiring, config, and state-mismatch defects."}
 - {id: P-063, legacy_id: P63, name: HARD_PROCESS_CUTOFF, status: legacy_only, kind: semantic_processor}
-- {id: P-064, legacy_id: P64, name: LOW_ENERGY_LOGS, status: active, kind: semantic_processor}
-- {id: P-065, legacy_id: P65, name: HIGH_VISIBILITY_ALERTS, status: active, kind: semantic_processor}
-- {id: P-066, legacy_id: P66, name: CONTEXT_HINT_REVIEW, status: active, kind: semantic_processor}
+- {id: P-064, legacy_id: P64, name: LOW_ENERGY_LOGS, status: active, kind: semantic_processor, reasoning_hint: "Keep diagnostic summaries calm, low-noise, and focused on steady-state signals."}
+- {id: P-065, legacy_id: P65, name: HIGH_VISIBILITY_ALERTS, status: active, kind: semantic_processor, reasoning_hint: "Surface critical blockers, blast radius, and required actions prominently at the top."}
+- {id: P-066, legacy_id: P66, name: CONTEXT_HINT_REVIEW, status: active, kind: semantic_processor, reasoning_hint: "Surface subtle implicit dependencies, hidden assumptions, and contextual signals."}
 - {id: P-067, legacy_id: P67, name: EMERGENCY_RESET_BRIEF, status: legacy_only, kind: semantic_processor}
-- {id: P-068, legacy_id: P68, name: DISCIPLINE_STABILIZATION, status: active, kind: semantic_processor}
-- {id: P-069, legacy_id: P69, name: RBAC_HIERARCHY_BUILD, status: active, kind: semantic_processor}
-- {id: P-070, legacy_id: P70, name: NETWORK_RESILIENCE_POLICY, status: restricted, kind: semantic_processor, authorization: {required: true}}
-- {id: P-071, legacy_id: P71, name: DEPENDENCY_CUT, status: active, kind: semantic_processor}
+- {id: P-068, legacy_id: P68, name: DISCIPLINE_STABILIZATION, status: active, kind: semantic_processor, reasoning_hint: "Re-anchor scope to core invariants and eliminate distracting branches."}
+- {id: P-069, legacy_id: P69, name: RBAC_HIERARCHY_BUILD, status: active, kind: semantic_processor, reasoning_hint: "Model roles, permissions, and trust boundaries strictly around least-privilege principles."}
+- {id: P-070, legacy_id: P70, name: NETWORK_RESILIENCE_POLICY, status: restricted, kind: semantic_processor, authorization: {required: true}, reasoning_hint: "Evaluate lawful network resilience, routing fallbacks, and perimeter hardening within authorized scope."}
+- {id: P-071, legacy_id: P71, name: DEPENDENCY_CUT, status: active, kind: semantic_processor, reasoning_hint: "Aggressively prune unnecessary libraries, layers, and coupling."}
 - {id: P-072, legacy_id: P72, name: EVIDENCE_BASED_PARANOIA_REVIEW, status: legacy_only, kind: semantic_processor}
