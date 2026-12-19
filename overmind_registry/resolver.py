@@ -181,22 +181,10 @@ def _collect_collision_warnings(
     return warnings
 
 
-def resolve(init: OvermindInit, bundle: RegistryBundle) -> ExecutionPlan | Rejection:
-    """Resolve an OvermindInit request against RegistryBundle fail-closed."""
-    trace: list[TraceEvent] = [
-        TraceEvent(
-            step=1,
-            stage="Parse",
-            action="parsed_init",
-            detail=(
-                f"gems={init.gems}, processors={init.processors}, envs={init.environments}, "
-                f"fmts={init.formatters}, profile={init.profile}, mods={init.mods}, "
-                f"chaos_scale={init.chaos_scale}"
-            ),
-        )
-    ]
-
-    # Step 2: Normalize & check unknown tokens/IDs
+def _step_normalize(
+    init: OvermindInit, bundle: RegistryBundle, trace: list[TraceEvent]
+) -> tuple[list[str], list[str], list[str], list[str], list[str]] | Rejection:
+    """Step 2: Normalize IDs, enforce stack limits, and reject unknown IDs."""
     if init.unknown_tokens:
         return Rejection(
             error_code="UNKNOWN_ID",
@@ -234,34 +222,21 @@ def resolve(init: OvermindInit, bundle: RegistryBundle) -> ExecutionPlan | Rejec
             trace=trace,
         )
 
-    for gid in gem_ids:
-        if gid not in bundle.gems:
-            return Rejection(
-                error_code="UNKNOWN_ID", reason=f"Unknown gem ID: {gid}", step=2, trace=trace
-            )
-    for pid in proc_ids:
-        if pid not in bundle.processors:
-            return Rejection(
-                error_code="UNKNOWN_ID", reason=f"Unknown processor ID: {pid}", step=2, trace=trace
-            )
-    for eid in env_ids:
-        if eid not in bundle.environments:
-            return Rejection(
-                error_code="UNKNOWN_ID",
-                reason=f"Unknown environment ID: {eid}",
-                step=2,
-                trace=trace,
-            )
-    for fid in fmt_ids:
-        if fid not in bundle.formatters:
-            return Rejection(
-                error_code="UNKNOWN_ID", reason=f"Unknown formatter ID: {fid}", step=2, trace=trace
-            )
-    for mid in mod_ids:
-        if mid not in bundle.modifiers:
-            return Rejection(
-                error_code="UNKNOWN_ID", reason=f"Unknown modifier ID: {mid}", step=2, trace=trace
-            )
+    for label, ids, catalog in (
+        ("gem", gem_ids, bundle.gems),
+        ("processor", proc_ids, bundle.processors),
+        ("environment", env_ids, bundle.environments),
+        ("formatter", fmt_ids, bundle.formatters),
+        ("modifier", mod_ids, bundle.modifiers),
+    ):
+        for item_id in ids:
+            if item_id not in catalog:
+                return Rejection(
+                    error_code="UNKNOWN_ID",
+                    reason=f"Unknown {label} ID: {item_id}",
+                    step=2,
+                    trace=trace,
+                )
 
     trace.append(
         TraceEvent(
@@ -274,16 +249,20 @@ def resolve(init: OvermindInit, bundle: RegistryBundle) -> ExecutionPlan | Rejec
             ),
         )
     )
+    return gem_ids, proc_ids, env_ids, fmt_ids, mod_ids
 
-    # Step 3: Expand Profile + deduplicate modifiers
+
+def _step_expand_profile(
+    init: OvermindInit, mod_ids: list[str], bundle: RegistryBundle, trace: list[TraceEvent]
+) -> tuple[list[str], str | None, dict[str, Any]] | Rejection:
+    """Step 3: Expand PROFILE-* and deduplicate explicit MODS."""
     expanded_mods: list[str] = []
     seen_input_mods: set[str] = set()
     effective_profile: str | None = None
     runtime_effective: dict[str, Any] = {}
 
     if init.profile:
-        prof_key = init.profile.strip().upper()
-        prof = bundle.profiles.get(prof_key)
+        prof = bundle.profiles.get(init.profile.strip().upper())
         if not prof:
             return Rejection(
                 error_code="PROFILE_NOT_FOUND",
@@ -328,17 +307,37 @@ def resolve(init: OvermindInit, bundle: RegistryBundle) -> ExecutionPlan | Rejec
         seen_input_mods.add(mid)
         expanded_mods.append(mid)
 
-    # Step 4: Expand requires recursively with deterministic 3-color DFS & cycle trace
+    return expanded_mods, effective_profile, runtime_effective
+
+
+def _node_requires(node_id: str, bundle: RegistryBundle) -> list[str] | None:
+    if node_id in bundle.gems:
+        return list(bundle.gems[node_id].get("requires", [])) + list(
+            bundle.compatibility.get("gem_modifier_requirements", {}).get(node_id, [])
+        )
+    if node_id in bundle.environments:
+        return list(bundle.environments[node_id].get("requires", []))
+    if node_id in bundle.formatters:
+        mapped = bundle.formatters[node_id].get("maps_to_modifier")
+        return [mapped] if mapped else []
+    if node_id in bundle.modifiers:
+        return list(bundle.modifiers[node_id].get("requires", []))
+    return None
+
+
+def _step_expand_requires(
+    roots: list[str], bundle: RegistryBundle, trace: list[TraceEvent]
+) -> tuple[list[str], set[str]] | Rejection:
+    """Step 4: Expand requires DAG via 3-color DFS with exact cycle tracing."""
     final_mods: list[str] = []
     final_mod_set: set[str] = set()
-    state: dict[str, int] = {}  # 0/absent=unvisited, 1=visiting, 2=visited
+    state: dict[str, int] = {}
     path: list[str] = []
 
     def _visit(node_id: str) -> Rejection | None:
         st = state.get(node_id, 0)
         if st == 1:
-            idx = path.index(node_id)
-            cycle = path[idx:] + [node_id]
+            cycle = path[path.index(node_id) :] + [node_id]
             return Rejection(
                 error_code="CIRCULAR_REQUIRES",
                 reason=f"Cycle detected in requires graph: {' -> '.join(cycle)}",
@@ -349,18 +348,8 @@ def resolve(init: OvermindInit, bundle: RegistryBundle) -> ExecutionPlan | Rejec
         if st == 2:
             return None
 
-        if node_id in bundle.gems:
-            reqs_raw = list(bundle.gems[node_id].get("requires", [])) + list(
-                bundle.compatibility.get("gem_modifier_requirements", {}).get(node_id, [])
-            )
-        elif node_id in bundle.environments:
-            reqs_raw = list(bundle.environments[node_id].get("requires", []))
-        elif node_id in bundle.formatters:
-            mapped = bundle.formatters[node_id].get("maps_to_modifier")
-            reqs_raw = [mapped] if mapped else []
-        elif node_id in bundle.modifiers:
-            reqs_raw = list(bundle.modifiers[node_id].get("requires", []))
-        else:
+        reqs_raw = _node_requires(node_id, bundle)
+        if reqs_raw is None:
             return Rejection(
                 error_code="UNKNOWN_ID",
                 reason=f"Unknown required entity ID: {node_id}",
@@ -371,8 +360,7 @@ def resolve(init: OvermindInit, bundle: RegistryBundle) -> ExecutionPlan | Rejec
         state[node_id] = 1
         path.append(node_id)
         for req in reqs_raw:
-            norm_req = _normalize_id(req, bundle)
-            err = _visit(norm_req)
+            err = _visit(_normalize_id(req, bundle))
             if err:
                 return err
         path.pop()
@@ -383,20 +371,8 @@ def resolve(init: OvermindInit, bundle: RegistryBundle) -> ExecutionPlan | Rejec
             final_mods.append(node_id)
         return None
 
-    for gid in gem_ids:
-        err = _visit(gid)
-        if err:
-            return err
-    for eid in env_ids:
-        err = _visit(eid)
-        if err:
-            return err
-    for fid in fmt_ids:
-        err = _visit(fid)
-        if err:
-            return err
-    for mid in expanded_mods:
-        err = _visit(mid)
+    for root_id in roots:
+        err = _visit(root_id)
         if err:
             return err
 
@@ -408,8 +384,17 @@ def resolve(init: OvermindInit, bundle: RegistryBundle) -> ExecutionPlan | Rejec
             detail=f"resolved {len(final_mods)} unique modifiers: {final_mods}",
         )
     )
+    return final_mods, final_mod_set
 
-    # Step 5: Scope check + Status validation (restricted, legacy_only, deprecated)
+
+def _step_validate_scope_and_status(
+    entities: list[dict[str, Any]],
+    gem_ids: list[str],
+    init: OvermindInit,
+    bundle: RegistryBundle,
+    trace: list[TraceEvent],
+) -> tuple[bool, list[str]] | Rejection:
+    """Step 5: Enforce excluded_tasks, restricted authorization, and compatibility mode."""
     for gid in gem_ids:
         matched_token = _check_scope_mismatch(bundle.gems[gid], init.task)
         if matched_token:
@@ -424,14 +409,7 @@ def resolve(init: OvermindInit, bundle: RegistryBundle) -> ExecutionPlan | Rejec
     redirects = bundle.compatibility.get("successor_redirects", {})
     warnings: list[str] = []
 
-    entities_to_check = (
-        [bundle.gems[g] for g in gem_ids]
-        + [bundle.processors[p] for p in proc_ids]
-        + [bundle.environments[e] for e in env_ids]
-        + [bundle.formatters[f] for f in fmt_ids]
-        + [bundle.modifiers[m] for m in final_mods]
-    )
-    for ent in entities_to_check:
+    for ent in entities:
         status = ent.get("status", "active")
         if status == "restricted" and not auth_ok:
             return Rejection(
@@ -440,36 +418,40 @@ def resolve(init: OvermindInit, bundle: RegistryBundle) -> ExecutionPlan | Rejec
                 step=5,
                 trace=trace,
             )
-        if status in {"legacy_only", "deprecated"}:
-            direct_succ = ent.get("successor") or redirects.get(ent["id"])
-            if not init.compatibility_mode:
-                return Rejection(
-                    error_code="LEGACY_NOT_COMPATIBLE",
-                    reason=f"Entity {ent['id']} has status '{status}' without COMPATIBILITY_MODE",
-                    step=5,
-                    successor=direct_succ,
-                    trace=trace,
-                )
-            chain, has_redirect_cycle = _resolve_redirect_chain(ent["id"], redirects)
-            if has_redirect_cycle:
-                return Rejection(
-                    error_code="CIRCULAR_REQUIRES",
-                    reason=f"Circular successor redirect detected starting at {ent['id']}: {chain}",
-                    step=5,
-                    cycle=[ent["id"], *chain],
-                    trace=trace,
-                )
-            warn = f"COMPATIBILITY_MODE enabled for {ent['id']} ({status})"
-            if chain:
-                warn += f"; recommended successor chain: {' -> '.join(chain)}"
-            warnings.append(warn)
-            trace.append(
-                TraceEvent(
-                    step=5, stage="Validate Status", action="compatibility_warning", detail=warn
-                )
+        if status not in {"legacy_only", "deprecated"}:
+            continue
+        direct_succ = ent.get("successor") or redirects.get(ent["id"])
+        if not init.compatibility_mode:
+            return Rejection(
+                error_code="LEGACY_NOT_COMPATIBLE",
+                reason=f"Entity {ent['id']} has status '{status}' without COMPATIBILITY_MODE",
+                step=5,
+                successor=direct_succ,
+                trace=trace,
             )
+        chain, has_redirect_cycle = _resolve_redirect_chain(ent["id"], redirects)
+        if has_redirect_cycle:
+            return Rejection(
+                error_code="CIRCULAR_REQUIRES",
+                reason=f"Circular successor redirect detected starting at {ent['id']}: {chain}",
+                step=5,
+                cycle=[ent["id"], *chain],
+                trace=trace,
+            )
+        warn = f"COMPATIBILITY_MODE enabled for {ent['id']} ({status})"
+        if chain:
+            warn += f"; recommended successor chain: {' -> '.join(chain)}"
+        warnings.append(warn)
+        trace.append(
+            TraceEvent(step=5, stage="Validate Status", action="compatibility_warning", detail=warn)
+        )
+    return auth_ok, warnings
 
-    # Step 6: Declared modifier conflicts
+
+def _step_check_conflicts(
+    final_mod_set: set[str], bundle: RegistryBundle, trace: list[TraceEvent]
+) -> Rejection | None:
+    """Step 6: Fail closed on declared modifier conflict pairs."""
     for pair in bundle.compatibility.get("modifier_conflict_pairs", []):
         if len(pair) == 2 and pair[0] in final_mod_set and pair[1] in final_mod_set:
             return Rejection(
@@ -478,8 +460,55 @@ def resolve(init: OvermindInit, bundle: RegistryBundle) -> ExecutionPlan | Rejec
                 step=6,
                 trace=trace,
             )
+    return None
 
-    # Step 7-8: Deterministic priority sort & policy hierarchy
+
+def resolve(init: OvermindInit, bundle: RegistryBundle) -> ExecutionPlan | Rejection:
+    """Resolve an OvermindInit request against RegistryBundle fail-closed."""
+    trace: list[TraceEvent] = [
+        TraceEvent(
+            step=1,
+            stage="Parse",
+            action="parsed_init",
+            detail=(
+                f"gems={init.gems}, processors={init.processors}, envs={init.environments}, "
+                f"fmts={init.formatters}, profile={init.profile}, mods={init.mods}, "
+                f"chaos_scale={init.chaos_scale}"
+            ),
+        )
+    ]
+
+    norm = _step_normalize(init, bundle, trace)
+    if isinstance(norm, Rejection):
+        return norm
+    gem_ids, proc_ids, env_ids, fmt_ids, mod_ids = norm
+
+    prof_res = _step_expand_profile(init, mod_ids, bundle, trace)
+    if isinstance(prof_res, Rejection):
+        return prof_res
+    expanded_mods, effective_profile, runtime_effective = prof_res
+
+    dag_res = _step_expand_requires(gem_ids + env_ids + fmt_ids + expanded_mods, bundle, trace)
+    if isinstance(dag_res, Rejection):
+        return dag_res
+    final_mods, final_mod_set = dag_res
+
+    entities = (
+        [bundle.gems[g] for g in gem_ids]
+        + [bundle.processors[p] for p in proc_ids]
+        + [bundle.environments[e] for e in env_ids]
+        + [bundle.formatters[f] for f in fmt_ids]
+        + [bundle.modifiers[m] for m in final_mods]
+    )
+    status_res = _step_validate_scope_and_status(entities, gem_ids, init, bundle, trace)
+    if isinstance(status_res, Rejection):
+        return status_res
+    auth_ok, warnings = status_res
+
+    conflict = _step_check_conflicts(final_mod_set, bundle, trace)
+    if conflict:
+        return conflict
+
     sorted_mods = sorted(
         (bundle.modifiers[m] for m in final_mods),
         key=lambda mod: _priority_sort_key(mod, bundle),
@@ -494,7 +523,6 @@ def resolve(init: OvermindInit, bundle: RegistryBundle) -> ExecutionPlan | Rejec
         )
     )
 
-    # Advisory gem-processor & formatter/environment collision warnings
     warnings.extend(
         _collect_collision_warnings(gem_ids, proc_ids, fmt_ids, init.chaos_scale, bundle)
     )
@@ -505,7 +533,6 @@ def resolve(init: OvermindInit, bundle: RegistryBundle) -> ExecutionPlan | Rejec
             if pid in discouraged:
                 warnings.append(f"Processor {pid} is discouraged for gem {gid}")
 
-    # Step 9: Merge RUNTIME parameters without negating required security/quality effects
     runtime_effective.update(init.runtime)
     approval_required = "M-SEC-004" in final_mod_set
     if approval_required and str(init.runtime.get("side_effects", "")).lower() == "execute_now":
@@ -514,7 +541,6 @@ def resolve(init: OvermindInit, bundle: RegistryBundle) -> ExecutionPlan | Rejec
         )
         runtime_effective["side_effects"] = "approval_required"
 
-    # Step 10: Post-execution / pre-flight verification gate
     if "M-AGT-001" in final_mod_set and "without idempotency" in init.task.lower():
         return Rejection(
             status="validation_failed",

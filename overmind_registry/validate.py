@@ -80,24 +80,25 @@ def _validate_schemas(bundle: RegistryBundle, errors: list[str]) -> int:
     return validated
 
 
-def _validate_referential_integrity(bundle: RegistryBundle, errors: list[str]) -> None:
-    if len(bundle.gems) != 42:
-        errors.append(f"Expected 42 gems, found {len(bundle.gems)}")
-    if len(bundle.processors) != 60:
-        errors.append(f"Expected 60 processors, found {len(bundle.processors)}")
-    if len(bundle.modifiers) != 32:
-        errors.append(f"Expected 32 modifiers, found {len(bundle.modifiers)}")
+def _check_catalog_counts_and_semantics(bundle: RegistryBundle, errors: list[str]) -> None:
+    """Verify expected catalog sizes and required semantic annotations."""
+    expected_counts = (
+        ("gems", bundle.gems, 42),
+        ("processors", bundle.processors, 60),
+        ("modifiers", bundle.modifiers, 32),
+        ("environments", bundle.environments, 12),
+        ("formatters", bundle.formatters, 10),
+    )
+    for label, catalog, expected in expected_counts:
+        if len(catalog) != expected:
+            errors.append(f"Expected {expected} {label}, found {len(catalog)}")
+
     for mid, mod in bundle.modifiers.items():
         if not mod.get("directive"):
             errors.append(f"Modifier {mid} missing directive")
     for pid, proc in bundle.processors.items():
         if proc.get("status") in {"active", "restricted"} and not proc.get("reasoning_hint"):
             errors.append(f"Processor {pid} ({proc.get('status')}) missing reasoning_hint")
-    if len(bundle.environments) != 12:
-        errors.append(f"Expected 12 environments, found {len(bundle.environments)}")
-    if len(bundle.formatters) != 10:
-        errors.append(f"Expected 10 formatters, found {len(bundle.formatters)}")
-
     for eid, env in bundle.environments.items():
         hint = env.get("profile_hint")
         if hint and hint.upper() not in bundle.profiles:
@@ -105,28 +106,30 @@ def _validate_referential_integrity(bundle: RegistryBundle, errors: list[str]) -
         for req in env.get("requires", []):
             if req not in bundle.modifiers:
                 errors.append(f"Environment {eid} requires unknown modifier {req}")
-
     for fid, fmt in bundle.formatters.items():
         mapped = fmt.get("maps_to_modifier")
         if mapped and mapped not in bundle.modifiers:
             errors.append(f"Formatter {fid} maps_to_modifier references unknown modifier {mapped}")
 
+
+def _check_legacy_migration_map(bundle: RegistryBundle, errors: list[str]) -> None:
+    """Verify legacy migration map covers all gems and processors with matching status."""
     mig_path = bundle.root / bundle.manifest["files"]["legacy_migration_map"]["path"]
     mig_data = yaml.safe_load(mig_path.read_text(encoding="utf-8"))
-    mapped_gems = {item["target_id"]: item for item in mig_data.get("gems", [])}
-    mapped_procs = {item["target_id"]: item for item in mig_data.get("processors", [])}
+    for label, catalog, key in (
+        ("gem", bundle.gems, "gems"),
+        ("processor", bundle.processors, "processors"),
+    ):
+        mapped = {item["target_id"]: item for item in mig_data.get(key, [])}
+        for item_id, ent in catalog.items():
+            if item_id not in mapped:
+                errors.append(f"Missing legacy_migration_map entry for {label} {item_id}")
+            elif mapped[item_id]["target_status"] != ent["status"]:
+                errors.append(f"Migration map status mismatch for {item_id}")
 
-    for gid, gem in bundle.gems.items():
-        if gid not in mapped_gems:
-            errors.append(f"Missing legacy_migration_map entry for gem {gid}")
-        elif mapped_gems[gid]["target_status"] != gem["status"]:
-            errors.append(f"Migration map status mismatch for {gid}")
-    for pid, proc in bundle.processors.items():
-        if pid not in mapped_procs:
-            errors.append(f"Missing legacy_migration_map entry for processor {pid}")
-        elif mapped_procs[pid]["target_status"] != proc["status"]:
-            errors.append(f"Migration map status mismatch for {pid}")
 
+def _check_authorization_and_deprecated(bundle: RegistryBundle, errors: list[str]) -> None:
+    """Verify restricted authorization parity and acyclic deprecated successor redirects."""
     auth_matrix = bundle.compatibility.get("authorization_matrix", {})
     restricted_gems = {k for k, v in bundle.gems.items() if v["status"] == "restricted"}
     restricted_procs = {k for k, v in bundle.processors.items() if v["status"] == "restricted"}
@@ -135,13 +138,11 @@ def _validate_referential_integrity(bundle: RegistryBundle, errors: list[str]) -
     if restricted_procs != set(auth_matrix.get("restricted_processors", [])):
         errors.append("Restricted processors mismatch between catalogs and compatibility-rules")
 
-    for ent in (*bundle.gems.values(), *bundle.processors.values()):
-        if ent["status"] == "restricted" and not ent.get("authorization", {}).get("required"):
-            errors.append(f"Restricted entity {ent['id']} missing authorization.required=true")
-
     all_ids = set(bundle.gems) | set(bundle.processors) | set(bundle.modifiers)
     redirects = bundle.compatibility.get("successor_redirects", {})
     for ent in (*bundle.gems.values(), *bundle.processors.values()):
+        if ent["status"] == "restricted" and not ent.get("authorization", {}).get("required"):
+            errors.append(f"Restricted entity {ent['id']} missing authorization.required=true")
         if ent["status"] == "deprecated":
             succ = ent.get("successor")
             if not succ or succ not in all_ids:
@@ -159,17 +160,26 @@ def _validate_referential_integrity(bundle: RegistryBundle, errors: list[str]) -
             seen.add(curr)
             curr = redirects[curr]
 
+
+def _check_compatibility_references(bundle: RegistryBundle, errors: list[str]) -> None:
+    """Verify compatibility rules reference only existing gems and modifiers."""
     for gid, reqs in bundle.compatibility.get("gem_modifier_requirements", {}).items():
         if gid not in bundle.gems:
             errors.append(f"gem_modifier_requirements references unknown gem {gid}")
         for mid in reqs:
             if mid not in bundle.modifiers:
                 errors.append(f"gem_modifier_requirements[{gid}] references unknown modifier {mid}")
-
     for pair in bundle.compatibility.get("modifier_conflict_pairs", []):
         for mid in pair:
             if mid not in bundle.modifiers:
                 errors.append(f"modifier_conflict_pairs references unknown modifier {mid}")
+
+
+def _validate_referential_integrity(bundle: RegistryBundle, errors: list[str]) -> None:
+    _check_catalog_counts_and_semantics(bundle, errors)
+    _check_legacy_migration_map(bundle, errors)
+    _check_authorization_and_deprecated(bundle, errors)
+    _check_compatibility_references(bundle, errors)
 
 
 def _scan_secrets(root: Path, errors: list[str]) -> int:
